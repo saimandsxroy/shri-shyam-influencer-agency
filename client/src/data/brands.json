@@ -1,0 +1,114 @@
+[
+  {
+    "name": "Flipkart",
+    "color": "#FFE500",
+    "logoSrc": "/brands/flipkart.png",
+    "cardBg": "bg-gradient-to-br from-[#ffe500] via-[#ffd000] to-[#f59e0b]",
+    "imgClass": "w-full h-full object-contain p-3 scale-[1.08]"
+  },
+  {
+    "name": "Plum",
+    "color": "#a855f7",
+    "logoSrc": "/brands/plum.png",
+    "cardBg": "bg-gradient-to-br from-[#f3e8ff] via-[#e9d5ff] to-[#d8b4fe]",
+    "imgClass": "w-full h-full object-contain p-3 scale-[1.08] mix-blend-multiply"
+  },
+  {
+    "name": "Santoor",
+    "color": "#fb923c",
+    "logoSrc": "/brands/santoor.png",
+    "cardBg": "bg-gradient-to-br from-[#ff9800] to-[#ea580c]",
+    "imgClass": "w-full h-full object-cover object-center scale-[1.04]"
+  },
+  {
+    "name": "Tira",
+    "color": "#ef4444",
+    "logoSrc": "/brands/tira.png",
+    "cardBg": "bg-gradient-to-br from-[#18080c] via-[#0a0a0a] to-[#2b0912]",
+    "imgClass": "w-full h-full object-contain p-4 scale-[1.08]"
+  },
+  {
+    "name": "Kapiva",
+    "color": "#4ade80",
+    "logoSrc": "/brands/kapiva.png",
+    "cardBg": "bg-[#0d2212]",
+    "imgClass": "w-full h-full object-cover object-center"
+  },
+  {
+    "name": "Dot & Key",
+    "color": "#ec4899",
+    "logoSrc": "/brands/dot-and-key.jpg",
+    "cardBg": "bg-gradient-to-br from-[#fbcfe8] via-[#f9a8d4] to-[#fda4af]",
+    "imgClass": "w-full h-full object-contain p-1.5 scale-[1.06]"
+  },
+  {
+    "name": "Kurkure",
+    "color": "#f97316",
+    "logoSrc": "/brands/kurkure.jpg",
+    "cardBg": "bg-gradient-to-br from-[#fff7ed] via-[#ffedd5] to-[#bae6fd]",
+    "imgClass": "w-full h-full object-contain p-2 scale-[1.08] mix-blend-multiply"
+  },
+  {
+    "name": "Google Gemini",
+    "color": "#38bdf8",
+    "logoSrc": "/brands/gemini.png",
+    "cardBg": "bg-gradient-to-br from-[#dbeafe] via-[#ede9fe] to-[#fef3c7]",
+    "imgClass": "w-full h-full object-contain p-2 scale-[1.12] mix-blend-multiply"
+  },
+  {
+    "name": "Joy",
+    "color": "#22c55e",
+    "logoSrc": "/brands/joy.png",
+    "cardBg": "bg-gradient-to-br from-[#dcfce7] via-[#d1fae5] to-[#a7f3d0]",
+    "imgClass": "w-full h-full object-contain p-2 scale-[1.12] mix-blend-multiply"
+  },
+  {
+    "name": "Maggi",
+    "color": "#facc15",
+    "logoSrc": "/brands/maggi.png",
+    "cardBg": "bg-gradient-to-br from-[#fef08a] via-[#fde047] to-[#fca5a5]",
+    "imgClass": "w-full h-full object-contain p-2 scale-[1.1] mix-blend-multiply"
+  },
+  {
+    "name": "India Gate",
+    "color": "#f59e0b",
+    "logoSrc": "/brands/india-gate.png",
+    "cardBg": "bg-gradient-to-br from-[#fef3c7] via-[#fde68a] to-[#fed7aa]",
+    "imgClass": "w-full h-full object-contain p-2 scale-[1.08] mix-blend-multiply"
+  },
+  {
+    "name": "Paytm",
+    "color": "#00BAF2",
+    "logoSrc": "/brands/paytm.png",
+    "cardBg": "bg-gradient-to-b from-[#00baf2] from-50% to-[#002970] to-50%",
+    "imgClass": "w-full h-full object-contain scale-[1.05]"
+  },
+  {
+    "name": "Foxtale",
+    "color": "#fb923c",
+    "logoSrc": "/brands/foxtale.jpg",
+    "cardBg": "bg-gradient-to-br from-[#ffedd5] via-[#fed7aa] to-[#fecaca]",
+    "imgClass": "w-full h-full object-contain p-1.5 scale-[1.1] mix-blend-multiply"
+  },
+  {
+    "name": "Swiss Beauty",
+    "color": "#e11d48",
+    "logoSrc": "/brands/swiss-beauty.jpg",
+    "cardBg": "bg-[#4a061b]",
+    "imgClass": "w-full h-full object-cover object-center scale-[1.03]"
+  },
+  {
+    "name": "Pilgrim",
+    "color": "#34d399",
+    "logoSrc": "/brands/pilgrim.png",
+    "cardBg": "bg-gradient-to-br from-[#d1fae5] via-[#ccfbf1] to-[#e0f2fe]",
+    "imgClass": "w-full h-full object-contain p-2 scale-[1.1] mix-blend-multiply"
+  },
+  {
+    "name": "Bambu Lab 3D Printer",
+    "color": "#22c55e",
+    "logoSrc": "/brands/bambu-lab.png",
+    "cardBg": "bg-[#d4d4d4]",
+    "imgClass": "w-full h-full object-cover object-center scale-[1.04]"
+  }
+]

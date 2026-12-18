@@ -1,126 +1,8 @@
-import { useRef, useState, useEffect } from 'react';
-import { motion, useScroll, useSpring, useMotionValueEvent } from 'framer-motion';
-
-/* All 16 partner brands with vibrant gradient cards & real uploaded logos */
-const row1Brands = [
-  {
-    name: 'Flipkart',
-    color: '#FFE500',
-    logoSrc: '/brands/flipkart.png',
-    cardBg: 'bg-gradient-to-br from-[#ffe500] via-[#ffd000] to-[#f59e0b]',
-    imgClass: 'w-full h-full object-contain p-3 scale-[1.08]',
-  },
-  {
-    name: 'Plum',
-    color: '#a855f7',
-    logoSrc: '/brands/plum.png',
-    cardBg: 'bg-gradient-to-br from-[#f3e8ff] via-[#e9d5ff] to-[#d8b4fe]',
-    imgClass: 'w-full h-full object-contain p-3 scale-[1.08] mix-blend-multiply',
-  },
-  {
-    name: 'Santoor',
-    color: '#fb923c',
-    logoSrc: '/brands/santoor.png',
-    cardBg: 'bg-gradient-to-br from-[#ff9800] to-[#ea580c]',
-    imgClass: 'w-full h-full object-cover object-center scale-[1.04]',
-  },
-  {
-    name: 'Tira',
-    color: '#ef4444',
-    logoSrc: '/brands/tira.png',
-    cardBg: 'bg-gradient-to-br from-[#18080c] via-[#0a0a0a] to-[#2b0912]',
-    imgClass: 'w-full h-full object-contain p-4 scale-[1.08]',
-  },
-  {
-    name: 'Kapiva',
-    color: '#4ade80',
-    logoSrc: '/brands/kapiva.png',
-    cardBg: 'bg-[#0d2212]',
-    imgClass: 'w-full h-full object-cover object-center',
-  },
-  {
-    name: 'Dot & Key',
-    color: '#ec4899',
-    logoSrc: '/brands/dot-and-key.jpg',
-    cardBg: 'bg-gradient-to-br from-[#fbcfe8] via-[#f9a8d4] to-[#fda4af]',
-    imgClass: 'w-full h-full object-contain p-1.5 scale-[1.06]',
-  },
-  {
-    name: 'Kurkure',
-    color: '#f97316',
-    logoSrc: '/brands/kurkure.jpg',
-    cardBg: 'bg-gradient-to-br from-[#fff7ed] via-[#ffedd5] to-[#bae6fd]',
-    imgClass: 'w-full h-full object-contain p-2 scale-[1.08] mix-blend-multiply',
-  },
-  {
-    name: 'Google Gemini',
-    color: '#38bdf8',
-    logoSrc: '/brands/gemini.png',
-    cardBg: 'bg-gradient-to-br from-[#dbeafe] via-[#ede9fe] to-[#fef3c7]',
-    imgClass: 'w-full h-full object-contain p-2 scale-[1.12] mix-blend-multiply',
-  },
-];
-
-const row2Brands = [
-  {
-    name: 'Joy',
-    color: '#22c55e',
-    logoSrc: '/brands/joy.png',
-    cardBg: 'bg-gradient-to-br from-[#dcfce7] via-[#d1fae5] to-[#a7f3d0]',
-    imgClass: 'w-full h-full object-contain p-2 scale-[1.12] mix-blend-multiply',
-  },
-  {
-    name: 'Maggi',
-    color: '#facc15',
-    logoSrc: '/brands/maggi.png',
-    cardBg: 'bg-gradient-to-br from-[#fef08a] via-[#fde047] to-[#fca5a5]',
-    imgClass: 'w-full h-full object-contain p-2 scale-[1.1] mix-blend-multiply',
-  },
-  {
-    name: 'India Gate',
-    color: '#f59e0b',
-    logoSrc: '/brands/india-gate.png',
-    cardBg: 'bg-gradient-to-br from-[#fef3c7] via-[#fde68a] to-[#fed7aa]',
-    imgClass: 'w-full h-full object-contain p-2 scale-[1.08] mix-blend-multiply',
-  },
-  {
-    name: 'Paytm',
-    color: '#00BAF2',
-    logoSrc: '/brands/paytm.png',
-    cardBg: 'bg-gradient-to-b from-[#00baf2] from-50% to-[#002970] to-50%',
-    imgClass: 'w-full h-full object-contain scale-[1.05]',
-  },
-  {
-    name: 'Foxtale',
-    color: '#fb923c',
-    logoSrc: '/brands/foxtale.jpg',
-    cardBg: 'bg-gradient-to-br from-[#ffedd5] via-[#fed7aa] to-[#fecaca]',
-    imgClass: 'w-full h-full object-contain p-1.5 scale-[1.1] mix-blend-multiply',
-  },
-  {
-    name: 'Swiss Beauty',
-    color: '#e11d48',
-    logoSrc: '/brands/swiss-beauty.jpg',
-    cardBg: 'bg-[#4a061b]',
-    imgClass: 'w-full h-full object-cover object-center scale-[1.03]',
-  },
-  {
-    name: 'Pilgrim',
-    color: '#34d399',
-    logoSrc: '/brands/pilgrim.png',
-    cardBg: 'bg-gradient-to-br from-[#d1fae5] via-[#ccfbf1] to-[#e0f2fe]',
-    imgClass: 'w-full h-full object-contain p-2 scale-[1.1] mix-blend-multiply',
-  },
-  {
-    name: 'Bambu Lab 3D Printer',
-    color: '#22c55e',
-    logoSrc: '/brands/bambu-lab.png',
-    cardBg: 'bg-[#d4d4d4]',
-    imgClass: 'w-full h-full object-cover object-center scale-[1.04]',
-  },
-];
-
-const allBrands = [...row1Brands, ...row2Brands];
+import { useRef, useState } from 'react';
+import { useScroll, useSpring, useMotionValueEvent } from 'framer-motion';
+import allBrands from '../data/brands.json';
+import { useIsMobile } from '../hooks/useCarouselStage';
+import { AuroraBackdrop, SectionHeader, TopLuminousAccent } from '../components/Stage3DUI';
 
 const SpiralBrandCard = ({ brand, index, activeIndex, isMobile }) => {
   const delta = index - activeIndex;
@@ -164,13 +46,9 @@ const SpiralBrandCard = ({ brand, index, activeIndex, isMobile }) => {
           boxShadow: `0 24px 60px rgba(0, 0, 0, 0.5), 0 0 36px ${brand.color}40`,
         }}
       >
-        {/* Top luminous brand accent bar */}
-        <div
-          aria-hidden="true"
-          className="absolute top-0 left-0 right-0 h-[2.5px] z-20"
-          style={{
-            background: `linear-gradient(90deg, transparent 5%, ${brand.color} 50%, transparent 95%)`,
-          }}
+        <TopLuminousAccent
+          barBackground={`linear-gradient(90deg, transparent 5%, ${brand.color} 50%, transparent 95%)`}
+          barClassName="absolute top-0 left-0 right-0 h-[2.5px] z-20"
         />
 
         {/* Subtle glossy diagonal highlight */}
@@ -197,14 +75,7 @@ const SpiralBrandCard = ({ brand, index, activeIndex, isMobile }) => {
 const BrandMarquee = () => {
   const sectionRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(1.2);
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 768);
-    check();
-    window.addEventListener('resize', check);
-    return () => window.removeEventListener('resize', check);
-  }, []);
+  const isMobile = useIsMobile();
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -233,40 +104,32 @@ const BrandMarquee = () => {
     >
       {/* Sticky Full-Screen Colorful 3D Spiral Stage */}
       <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between pb-6 sm:pb-10">
-        {/* Vibrant Multi-Color Aurora Backdrop */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 pointer-events-none transition-all duration-700"
-          style={{
-            background: `radial-gradient(ellipse 60% 50% at 18% 35%, rgba(80, 78, 216, 0.28), transparent 70%), radial-gradient(ellipse 55% 45% at 82% 65%, rgba(222, 13, 64, 0.22), transparent 70%), radial-gradient(ellipse 50% 45% at 50% 55%, ${activeBrand.color}24, transparent 70%)`,
-          }}
+        <AuroraBackdrop
+          accentColor={activeBrand.color}
+          primaryPos="18% 35%"
+          primaryAlpha={0.28}
+          secondaryPos="82% 65%"
+          secondaryAlpha={0.22}
         />
 
         {/* Section Header with Top Backdrop Mask so ascending cards never collide with text */}
         <div className="relative z-50 w-full bg-gradient-to-b from-[#080d22] via-[#080d22]/90 to-transparent pt-20 sm:pt-24 pb-8 px-6 text-center">
-          <div className="max-w-[1200px] mx-auto">
-            <motion.span
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              className="font-label text-[11px] text-[#ffc201] tracking-[0.22em] font-bold mb-2 block"
-            >
-              BRAND COLLABORATIONS
-            </motion.span>
-            <motion.h2
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="text-[24px] sm:text-[32px] lg:text-[38px] font-bold text-white tracking-tight"
-            >
-              Trusted by India&apos;s{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ffc201] via-[#ff5f87] to-[#8b5cf6]">
-                Top Brands
-              </span>{' '}
-              for Strategic Campaigns
-            </motion.h2>
-          </div>
+          <SectionHeader
+            wrapperClassName="max-w-[1200px] mx-auto"
+            eyebrow="BRAND COLLABORATIONS"
+            eyebrowClassName="font-label text-[11px] text-[#ffc201] tracking-[0.22em] font-bold mb-2 block"
+            titleY={15}
+            titleClassName="text-[24px] sm:text-[32px] lg:text-[38px] font-bold text-white tracking-tight"
+            title={
+              <>
+                Trusted by India&apos;s{' '}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ffc201] via-[#ff5f87] to-[#8b5cf6]">
+                  Top Brands
+                </span>{' '}
+                for Strategic Campaigns
+              </>
+            }
+          />
         </div>
 
         {/* Full-Width 3D Ascending Spiral Viewport */}

@@ -1,0 +1,42 @@
+[
+  {
+    "quote": "The Hidden Fox Co. delivered 10x ROI on our Diwali campaign. Their influencer matching is unmatched in India.",
+    "name": "Rohit Sharma",
+    "role": "CMO, StyleBazaar",
+    "rating": 5,
+    "accent": "#ffc201",
+    "avatarBg": "from-[#f59e0b] to-[#de0d40]"
+  },
+  {
+    "quote": "The team understood our brand voice and found creators who genuinely loved our product. Sales doubled in 3 weeks.",
+    "name": "Priya Mehta",
+    "role": "Founder, GlowUp Cosmetics",
+    "rating": 5,
+    "accent": "#ec4899",
+    "avatarBg": "from-[#de0d40] to-[#a855f7]"
+  },
+  {
+    "quote": "Transparent reporting, strong creator relationships, and results that exceeded every KPI. Will work again!",
+    "name": "Aakash Gupta",
+    "role": "Marketing Head, TechGadgetsIN",
+    "rating": 5,
+    "accent": "#38bdf8",
+    "avatarBg": "from-[#0ea5e9] to-[#504ed8]"
+  },
+  {
+    "quote": "From nano to celebrity — they have it all. Our reach went from 1M to 15M in a single month.",
+    "name": "Sneha Kapoor",
+    "role": "Brand Manager, FoodieFirst",
+    "rating": 5,
+    "accent": "#10b981",
+    "avatarBg": "from-[#10b981] to-[#0ea5e9]"
+  },
+  {
+    "quote": "Best influencer marketing team I've worked with. Creative, data-driven and always on deadline.",
+    "name": "Vivek Nair",
+    "role": "CEO, FitLife India",
+    "rating": 5,
+    "accent": "#8b5cf6",
+    "avatarBg": "from-[#504ed8] to-[#ec4899]"
+  }
+]
