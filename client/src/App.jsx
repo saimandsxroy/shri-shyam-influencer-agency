@@ -1,31 +1,41 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { HiArrowUp } from 'react-icons/hi';
 import { FaWhatsapp } from 'react-icons/fa';
 
 import Navbar from './components/Navbar';
-import Footer from './components/Footer';
 import Hero from './sections/Hero';
-import VideoReel from './sections/VideoReel';
-import BrandMarquee from './sections/BrandMarquee';
-import Services from './sections/Services';
-import InfluencerMarquee from './sections/InfluencerMarquee';
-import CaseStudies from './sections/CaseStudies';
-import Testimonials from './sections/Testimonials';
-import Contact from './sections/Contact';
-import WhyChooseUs from './sections/WhyChooseUs';
-import PlatformMarketing from './sections/PlatformMarketing';
-import RoiCalculator from './sections/RoiCalculator';
-import CampaignDashboard from './sections/CampaignDashboard';
 
+// Lazy-load below-the-fold sections to keep initial JS & FCP/LCP fast
+const VideoReel = lazy(() => import('./sections/VideoReel'));
+const BrandMarquee = lazy(() => import('./sections/BrandMarquee'));
+const Services = lazy(() => import('./sections/Services'));
+const WhyChooseUs = lazy(() => import('./sections/WhyChooseUs'));
+const PlatformMarketing = lazy(() => import('./sections/PlatformMarketing'));
+const InfluencerMarquee = lazy(() => import('./sections/InfluencerMarquee'));
+const RoiCalculator = lazy(() => import('./sections/RoiCalculator'));
+const CampaignDashboard = lazy(() => import('./sections/CampaignDashboard'));
+const CaseStudies = lazy(() => import('./sections/CaseStudies'));
+const Testimonials = lazy(() => import('./sections/Testimonials'));
+const FAQ = lazy(() => import('./sections/FAQ'));
+const FounderSpotlight = lazy(() => import('./sections/FounderSpotlight'));
+const Contact = lazy(() => import('./sections/Contact'));
+const Footer = lazy(() => import('./components/Footer'));
+
+const SectionFallback = () => (
+  <div className="w-full min-h-[240px] bg-[#091337]/5" aria-hidden="true" />
+);
 
 /* ─── Scroll-to-Top Button ─── */
 const ScrollToTop = () => {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setVisible(window.scrollY > 500);
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => {
+      const next = window.scrollY > 500;
+      setVisible((prev) => (prev === next ? prev : next));
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -71,19 +81,27 @@ function App() {
   return (
     <div className="min-h-screen">
       <Navbar />
-      <Hero />
-      <VideoReel />
-      <BrandMarquee />
-      <Services />
-      <WhyChooseUs />
-      <PlatformMarketing />
-      <InfluencerMarquee />
-      <RoiCalculator />
-      <CampaignDashboard />
-      <CaseStudies />
-      <Testimonials />
-      <Contact />
-      <Footer />
+      <main>
+        <Hero />
+        <Suspense fallback={<SectionFallback />}>
+          <VideoReel />
+          <BrandMarquee />
+          <Services />
+          <WhyChooseUs />
+          <PlatformMarketing />
+          <InfluencerMarquee />
+          <RoiCalculator />
+          <CampaignDashboard />
+          <CaseStudies />
+          <Testimonials />
+          <FAQ />
+          <FounderSpotlight />
+          <Contact />
+        </Suspense>
+      </main>
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
       <ScrollToTop />
       <WhatsAppButton />
     </div>

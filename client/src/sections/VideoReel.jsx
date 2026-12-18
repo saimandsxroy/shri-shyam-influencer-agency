@@ -19,9 +19,9 @@ const campaigns = [
 ];
 
 const platformColors = {
-  YouTube: 'bg-red-500/10 text-red-600 border-red-200',
-  Instagram: 'bg-purple-500/10 text-purple-600 border-purple-200',
-  Reels: 'bg-pink-500/10 text-pink-600 border-pink-200',
+  YouTube: 'bg-red-500/20 text-red-300 border-red-400/30',
+  Instagram: 'bg-purple-500/20 text-purple-200 border-purple-400/30',
+  Reels: 'bg-pink-500/20 text-pink-200 border-pink-400/30',
 };
 
 /* ─── Fullscreen Video Viewer Modal ─── */
@@ -45,7 +45,6 @@ const VideoViewer = ({ src, title, onClose }) => {
       className="fixed inset-0 z-[200] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
       onClick={onClose}
     >
-      {/* Close button */}
       <button
         onClick={onClose}
         className="absolute top-5 right-5 z-10 w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-colors"
@@ -54,12 +53,10 @@ const VideoViewer = ({ src, title, onClose }) => {
         <HiX size={20} />
       </button>
 
-      {/* Title */}
       <div className="absolute top-5 left-5 z-10">
         <p className="text-white text-[14px] font-medium">{title}</p>
       </div>
 
-      {/* Video */}
       <motion.div
         initial={{ scale: 0.9, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
@@ -80,121 +77,262 @@ const VideoViewer = ({ src, title, onClose }) => {
   );
 };
 
-/* ─── Video Card ─── */
-const VideoCard = ({ campaign, isPortrait = false, onView }) => {
+/* ─── Continuous Curved 3D Arc Video Panel ─── */
+const CurvedArcPanel = ({ campaign, offset, maxVisible, onView, onHoverChange, stageInView, compact }) => {
   const videoRef = useRef(null);
   const [isHovered, setIsHovered] = useState(false);
-  const [hasIntersected, setHasIntersected] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
-  const [hasError, setHasError] = useState(false);
-  const { ref: inViewRef, inView } = useInView({ threshold: 0.2 });
 
-  const setRefs = (node) => {
-    videoRef.current = node;
-    inViewRef(node);
-  };
+  const stepDeg = compact ? 22 : 18.5;
+  const radius = compact ? 380 : 540;
+  const zShift = compact ? 240 : 365;
+  const panelWidth = compact ? 132 : 164;
+  const panelHeight = compact ? 215 : 265;
+
+  const angleDeg = offset * stepDeg;
+  const angleRad = (angleDeg * Math.PI) / 180;
+  const x = radius * Math.sin(angleRad);
+  const z = -radius * Math.cos(angleRad) + zShift;
+
+  const absOffset = Math.abs(offset);
+  const fadeStart = maxVisible - 0.7;
+  const opacity = absOffset >= maxVisible ? 0 : absOffset <= fadeStart ? 1 : 1 - (absOffset - fadeStart) / 0.7;
+  const isVisible = opacity > 0.02;
 
   useEffect(() => {
-    if (inView && !hasIntersected) {
-      setHasIntersected(true);
-    }
     const video = videoRef.current;
     if (!video) return;
-    if (inView) {
-      video.play().catch(() => { });
+    if (stageInView && isVisible) {
+      video.play().catch(() => {});
     } else {
       video.pause();
     }
-  }, [inView, hasIntersected]);
+  }, [stageInView, isVisible]);
+
+  const zIndex = Math.round(10 + absOffset * 10) + (isHovered ? 100 : 0);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.6 }}
-      className={`relative overflow-hidden rounded-2xl cursor-pointer group ${isPortrait ? 'aspect-[9/16]' : 'aspect-video'
-        } bg-gray-900`}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      onClick={() => onView(campaign)}
+    <div
+      onMouseEnter={() => {
+        setIsHovered(true);
+        onHoverChange(true);
+      }}
+      onMouseLeave={() => {
+        setIsHovered(false);
+        onHoverChange(false);
+      }}
+      onClick={() => isVisible && onView(campaign)}
+      role="button"
+      tabIndex={isVisible ? 0 : -1}
+      aria-hidden={!isVisible}
+      onKeyDown={(e) => {
+        if (isVisible && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          onView(campaign);
+        }
+      }}
+      aria-label={`Play ${campaign.title} (${campaign.platform}, ${campaign.views} views)`}
+      className={`absolute top-1/2 left-1/2 group focus:outline-none will-change-transform ${
+        isVisible ? 'cursor-pointer pointer-events-auto' : 'pointer-events-none'
+      }`}
+      style={{
+        width: `${panelWidth}px`,
+        height: `${panelHeight}px`,
+        zIndex: isVisible ? zIndex : 1,
+        opacity,
+        transform: `translate(-50%, -50%) translate3d(${x.toFixed(2)}px, 0px, ${z.toFixed(2)}px) rotateY(${(-angleDeg).toFixed(2)}deg)`,
+        transformStyle: 'preserve-3d',
+      }}
     >
-      {isLoading && !hasError && (
-        <div className="absolute inset-0 flex items-center justify-center z-10 transition-opacity duration-500">
-           <div className="w-8 h-8 border-2 border-white/20 border-t-white/60 rounded-full animate-spin"></div>
+      <div className="relative w-full h-full rounded-[10px] overflow-hidden bg-[#091337] border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.75)] group-hover:border-[#ffc201]/70 transition-colors duration-300">
+        <video
+          ref={videoRef}
+          src={campaign.src}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+
+        {/* Subtle gradient vignette */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/25 pointer-events-none" />
+
+        {/* LIVE badge */}
+        <div className="absolute top-2.5 left-2.5 flex items-center gap-1 bg-black/55 backdrop-blur-sm px-2 py-0.5 rounded-full border border-white/15">
+          <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
+          <span className="font-label text-[8px] text-white tracking-wider">LIVE</span>
         </div>
-      )}
-      
-      {hasError && (
-        <div className="absolute inset-0 flex items-center justify-center z-10 text-white/30 transition-opacity duration-500">
-           <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+
+        {/* Center Play button on hover */}
+        <div className={`absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`}>
+          <div className="w-11 h-11 rounded-full bg-white/95 flex items-center justify-center shadow-xl">
+            <svg className="w-4 h-4 text-[#091337] ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </div>
         </div>
-      )}
 
-      <video
-        ref={setRefs}
-        src={`${campaign.src}#t=0.001`}
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        onLoadedData={() => setIsLoading(false)}
-        onError={() => {
-          setIsLoading(false);
-          setHasError(true);
-        }}
-        className={`absolute inset-0 w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.02] ${isLoading || hasError ? 'opacity-0' : 'opacity-100'}`}
-      />
-
-      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-
-      {/* LIVE badge */}
-      <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-[rgba(0,0,0,0.5)] backdrop-blur-sm px-2.5 py-1 rounded-full">
-        <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
-        <span className="font-label text-[9px] text-white tracking-wider">LIVE</span>
+        {/* Bottom Info */}
+        <div className="absolute bottom-0 left-0 right-0 p-2.5 flex flex-col gap-1">
+          <p className="text-[11px] sm:text-[12px] font-semibold text-white leading-tight line-clamp-1 drop-shadow">
+            {campaign.title}
+          </p>
+          <div className="flex items-center justify-between gap-1">
+            <span className={`inline-block font-label text-[8px] px-1.5 py-0.5 rounded-full border backdrop-blur-sm ${platformColors[campaign.platform] || 'bg-white/10 text-white border-white/20'}`}>
+              {campaign.platform}
+            </span>
+            <span className="font-label text-[10px] text-white/90 font-semibold">{campaign.views}</span>
+          </div>
+        </div>
       </div>
-
-      {/* Hover Play Button */}
-      <div className={`absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`}>
-        <div className="w-12 h-12 rounded-full bg-[rgba(255,255,255,0.9)] flex items-center justify-center shadow-lg">
-          <svg className="w-5 h-5 text-[#141414] ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M8 5v14l11-7z" />
-          </svg>
-        </div>
-      </div>
-
-      {/* Bottom Info */}
-      <div className="absolute bottom-0 left-0 right-0 p-4 flex justify-between items-end">
-        <div>
-          <p className="text-[14px] font-medium text-white mb-1.5">{campaign.title}</p>
-          <span className={`inline-block font-label text-[10px] px-2 py-0.5 rounded-full border ${platformColors[campaign.platform] || 'bg-gray-100 text-gray-600 border-gray-200'}`}>
-            {campaign.platform}
-          </span>
-        </div>
-        <span className="font-label text-[12px] text-white/80">{campaign.views}</span>
-      </div>
-    </motion.div>
+    </div>
   );
 };
 
-/* ─── VideoReel Section ─── */
+/* ─── VideoReel Section (Continuous 3D Concave Panoramic Theater) ─── */
 const VideoReel = () => {
-  const largeVideos = campaigns.filter((c) => c.size === 'large');
-  const smallVideos = campaigns.filter((c) => c.size === 'small');
+  const [scrollPos, setScrollPos] = useState(3);
   const [viewing, setViewing] = useState(null);
+  const [isMobile, setIsMobile] = useState(false);
+  const cardHoveredRef = useRef(false);
+  const { ref: sectionRef, inView: stageInView } = useInView({ threshold: 0.05 });
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 768);
+    check();
+    window.addEventListener('resize', check);
+    return () => window.removeEventListener('resize', check);
+  }, []);
+
+  // Continuous 60fps automatic motion along the 3D concave arc
+  useEffect(() => {
+    if (!stageInView || viewing) return;
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) return;
+
+    let animId = 0;
+    let lastTime = performance.now();
+
+    const tick = (now) => {
+      if (document.hidden) {
+        lastTime = now;
+        animId = window.requestAnimationFrame(tick);
+        return;
+      }
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      // Gently slow down on direct card hover so clicking is effortless, otherwise glide continuously
+      const speed = cardHoveredRef.current ? 0.06 : 0.34;
+      setScrollPos((prev) => (prev + dt * speed) % campaigns.length);
+      animId = window.requestAnimationFrame(tick);
+    };
+
+    animId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(animId);
+  }, [stageInView, viewing]);
+
+  const maxVisible = isMobile ? 2.8 : 3.9;
+
+  const getCircularOffset = (idx, center, total) => {
+    let diff = idx - center;
+    if (diff > total / 2) diff -= total;
+    if (diff < -total / 2) diff += total;
+    return diff;
+  };
+
+  const arcPanels = campaigns
+    .map((campaign, idx) => ({
+      campaign,
+      offset: getCircularOffset(idx, scrollPos, campaigns.length),
+    }))
+    .filter(({ offset }) => Math.abs(offset) <= maxVisible + 0.3);
 
   return (
     <>
-      <section id="campaigns" className="bg-white py-20 lg:py-28">
-        <div className="max-w-[1200px] mx-auto px-6">
+      <section
+        id="campaigns"
+        ref={sectionRef}
+        className="relative bg-[#050814] text-white pt-16 pb-20 lg:pt-20 lg:pb-24 overflow-hidden select-none"
+      >
+        {/* Subtle ambient radial glow */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'radial-gradient(ellipse 75% 55% at 50% 35%, rgba(80, 78, 216, 0.14), transparent 70%), radial-gradient(ellipse 55% 45% at 50% 60%, rgba(222, 13, 64, 0.08), transparent 70%)',
+          }}
+        />
 
-          {/* Header */}
-          <div className="text-center mb-14">
+        {/* ─── 3D Concave Panoramic Video Wall ─── */}
+        <div className="relative w-full h-[340px] sm:h-[430px] lg:h-[490px] overflow-hidden">
+          <div
+            className="relative w-full h-full"
+            style={{
+              perspective: isMobile ? '360px' : '520px',
+              perspectiveOrigin: '50% 50%',
+              transformStyle: 'preserve-3d',
+            }}
+          >
+            {arcPanels.map(({ offset, campaign }) => (
+              <CurvedArcPanel
+                key={campaign.id}
+                campaign={campaign}
+                offset={offset}
+                maxVisible={maxVisible}
+                onView={setViewing}
+                onHoverChange={(hovered) => {
+                  cardHoveredRef.current = hovered;
+                }}
+                stageInView={stageInView}
+                compact={isMobile}
+              />
+            ))}
+          </div>
+
+          {/* Left / Right subtle edge fade */}
+          <div
+            className="absolute inset-y-0 left-0 w-10 sm:w-20 pointer-events-none z-30"
+            style={{ background: 'linear-gradient(to right, #050814, transparent)' }}
+          />
+          <div
+            className="absolute inset-y-0 right-0 w-10 sm:w-20 pointer-events-none z-30"
+            style={{ background: 'linear-gradient(to left, #050814, transparent)' }}
+          />
+        </div>
+
+        {/* ─── 3D Perspective Floor Grid + Centered Typography ─── */}
+        <div className="relative -mt-14 sm:-mt-20 pt-16 sm:pt-20 pb-6 overflow-hidden">
+          {/* 3D Perspective Floor Grid */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-[360px] pointer-events-none overflow-hidden"
+            style={{
+              perspective: '340px',
+              perspectiveOrigin: '50% 0%',
+              maskImage: 'radial-gradient(ellipse 80% 75% at 50% 45%, white 20%, transparent 80%)',
+              WebkitMaskImage: 'radial-gradient(ellipse 80% 75% at 50% 45%, white 20%, transparent 80%)',
+            }}
+          >
+            <div
+              className="w-[180%] -ml-[40%] h-[420px]"
+              style={{
+                transform: 'rotateX(72deg)',
+                transformOrigin: '50% 0%',
+                backgroundImage:
+                  'linear-gradient(to right, rgba(255,255,255,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.12) 1px, transparent 1px)',
+                backgroundSize: '64px 52px',
+              }}
+            />
+          </div>
+
+          {/* Header Content over the 3D Horizon Grid */}
+          <div className="relative z-20 max-w-[900px] mx-auto px-6 text-center">
             <motion.span
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
-              className="font-label text-[12px] text-[#de0d40] tracking-[0.15em] mb-4 block"
+              className="font-label text-[12px] text-[#ffc201] tracking-[0.2em] mb-3 block font-bold"
             >
               CAMPAIGN REELS
             </motion.span>
@@ -204,7 +342,7 @@ const VideoReel = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1, duration: 0.6 }}
-              className="text-[36px] sm:text-[48px] font-semibold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-[#091337] to-[#4a5568] mb-4"
+              className="text-[36px] sm:text-[52px] lg:text-[64px] font-bold tracking-tight leading-[1.08] text-white mb-4"
             >
               See Real Campaigns
             </motion.h2>
@@ -214,24 +352,10 @@ const VideoReel = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2, duration: 0.6 }}
-              className="text-[15px] text-[#666] font-normal tracking-wide"
+              className="text-[15px] sm:text-[17px] text-gray-300 font-normal tracking-wide"
             >
               Real brands. Real creators. Real results.
             </motion.p>
-          </div>
-
-          {/* Row 1: 3 Landscape Videos */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-5">
-            {largeVideos.map((c) => (
-              <VideoCard key={c.id} campaign={c} onView={setViewing} />
-            ))}
-          </div>
-
-          {/* Row 2: 5 Portrait Videos */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
-            {smallVideos.map((c) => (
-              <VideoCard key={c.id} campaign={c} isPortrait onView={setViewing} />
-            ))}
           </div>
         </div>
       </section>

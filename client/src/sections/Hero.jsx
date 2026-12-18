@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motion';
 import { FaYoutube, FaInstagram, FaLinkedinIn } from 'react-icons/fa';
-import { useInView } from 'react-intersection-observer';
+import Hero3DBackdrop from '../components/Hero3DBackdrop';
+import SmartVideo from '../components/SmartVideo';
 
 const clientBrands = ['ONEPLUS', 'GROWW', 'MEESHO', 'AMAZON', 'PAYTM', 'BOAT', 'NYKAA', 'ZOMATO', 'MAMAEARTH', 'MYNTRA', 'FLIPKART'];
 
@@ -463,94 +464,62 @@ const BrandLogo = ({ brand }) => {
   }
 };
 
-const MediaCard = ({ item, index, originalLength, isHeroVisible }) => {
-  // User requested all videos in the ribbon to show at once, so we load them all immediately
-  const [hasIntersected, setHasIntersected] = useState(true);
-  const [isLoading, setIsLoading] = useState(true);
-  const [hasError, setHasError] = useState(false);
-  const videoRef = useRef(null);
-
-  // Play or pause based on whether the entire Hero section is in the viewport
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video || !hasIntersected) return;
-    
-    if (isHeroVisible) {
-      video.play().catch(() => {});
-    } else {
-      video.pause();
-    }
-  }, [isHeroVisible, hasIntersected]);
-
-  return (
-    <div 
-      className="relative w-full aspect-[4/5] mb-8 group cursor-pointer transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-3"
-      tabIndex={0}
-    >
+/* ─── Premium Sleek Media Card with Floating Brand Logo Badge ─── */
+const MediaCard = ({ item }) => (
+  <div className="relative w-full aspect-[4/5] mb-8 group cursor-pointer perspective-1000">
+    <div className="relative w-full h-full preserve-3d transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-3 group-hover:[transform:rotateX(4deg)_rotateY(-5deg)_translateZ(12px)]">
       {/* Inner Rounded Media Card */}
-      <div className="relative w-full h-full rounded-[24px] overflow-hidden bg-[#091337] shadow-[0_20px_40px_rgba(0,0,0,0.3)] border border-[rgba(255,255,255,0.06)] group-hover:shadow-[0_40px_60px_rgba(222,13,64,0.25)] transition-shadow duration-700">
-        
-        {/* Loading Spinner */}
-        {isLoading && !hasError && (
-          <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-[#1a2344] to-[#091337] flex items-center justify-center z-10 transition-opacity duration-500">
-             <div className="w-10 h-10 border-2 border-white/10 border-t-white/40 rounded-full animate-spin"></div>
-          </div>
-        )}
-
-        {/* Error / Fallback Background */}
-        {hasError && (
-          <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-[#1a2344] to-[#091337] flex flex-col items-center justify-center z-10 text-white/40 transition-opacity duration-500">
-             <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center mb-2">
-               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-             </div>
-          </div>
-        )}
-
-        {/* Video Element */}
-        <video
-          ref={videoRef}
-          src={hasIntersected ? `${item.src}#t=0.001` : ""} 
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          onLoadedData={() => setIsLoading(false)}
-          onError={() => {
-            setIsLoading(false);
-            setHasError(true);
-          }}
-          className={`absolute inset-0 w-full h-full object-cover transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 ${isLoading || hasError ? 'opacity-0' : 'opacity-100'}`}
+      <div className="relative w-full h-full rounded-[24px] overflow-hidden bg-[#091337] shadow-[0_24px_45px_rgba(0,0,0,0.4)] border border-[rgba(255,255,255,0.08)] group-hover:shadow-[0_40px_65px_rgba(222,13,64,0.28)] transition-shadow duration-700">
+        <SmartVideo
+          src={item.src}
+          title={`${item.brand} Influencer Campaign`}
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
         />
 
         {/* Subtle Inner Shadow overlay */}
-        <div className="absolute inset-0 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] rounded-[24px] pointer-events-none z-20" />
+        <div className="absolute inset-0 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] rounded-[24px] pointer-events-none" />
 
         {/* Minimal Play Button */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-black/20 backdrop-blur-[2px] z-20">
+        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-black/20 backdrop-blur-[2px]">
           <div className="w-16 h-16 rounded-full bg-white/95 backdrop-blur-md flex items-center justify-center shadow-2xl transform scale-90 group-hover:scale-100 transition-transform duration-500 ease-out">
             <svg className="w-6 h-6 text-[#111] ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
           </div>
         </div>
       </div>
 
-      {/* Floating Brand Logo Badge overlapping borders */}
+      {/* Floating Brand Logo Badge overlapping borders in 3D Z-space */}
       {item.brand && (
-        <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-white border border-gray-200/10 shadow-[0_4px_15px_rgba(0,0,0,0.15)] flex items-center justify-center transition-transform duration-500 group-hover:scale-110">
+        <div
+          className="absolute top-0 left-1/2 z-30 w-12 h-12 rounded-full bg-white border border-gray-200/10 shadow-[0_8px_20px_rgba(0,0,0,0.25)] flex items-center justify-center transition-transform duration-500 group-hover:scale-110"
+          style={{ transform: 'translate(-50%, -50%) translateZ(28px)' }}
+        >
           <BrandLogo brand={item.brand} />
         </div>
       )}
     </div>
-  );
-};
+  </div>
+);
 
 const Hero = () => {
-  const { ref: heroRef, inView: isHeroVisible } = useInView({ rootMargin: '200px 0px' });
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
 
   return (
-    <section ref={heroRef} id="home" className="relative min-h-screen bg-[#0f1634] text-white overflow-hidden">
+    <section id="home" className="relative min-h-screen bg-[#0f1634] text-white overflow-hidden">
 
       {/* ─── Animated Premium Background ─── */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        {/* Interactive 3D Geometric Crystal & Depth Particles */}
+        <Hero3DBackdrop />
         {/* Soft Glowing Animated Blobs */}
         <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-indigo-900/30 rounded-full mix-blend-screen filter blur-[120px] animate-blob" />
         <div className="absolute top-[20%] right-[-10%] w-[600px] h-[600px] bg-red-950/20 rounded-full mix-blend-screen filter blur-[140px] animate-blob animation-delay-2000" />
@@ -644,47 +613,52 @@ const Hero = () => {
           </motion.div>
         </div>
 
-        {/* ─── RIGHT COLUMN (52%) ─── */}
-        <div className="hidden lg:block w-full lg:w-[52%] h-[850px] relative">
+        {/* ─── RIGHT COLUMN (52%) — 3D Perspective Video Wall (Desktop only) ─── */}
+        {isDesktop && (
+          <div className="hidden lg:block w-full lg:w-[52%] h-[850px] relative perspective-1400">
 
-          {/* Vertical Fades */}
-          <div className="absolute inset-0 z-20 pointer-events-none"
-            style={{
-              background: 'linear-gradient(to bottom, #0f1634 0%, transparent 12%, transparent 88%, #0f1634 100%)'
-            }}
-          />
+            {/* Vertical Fades */}
+            <div className="absolute inset-0 z-20 pointer-events-none"
+              style={{
+                background: 'linear-gradient(to bottom, #0f1634 0%, transparent 12%, transparent 88%, #0f1634 100%)'
+              }}
+            />
 
-          <div className="relative w-full h-full overflow-hidden flex gap-4 z-10 px-2">
+            <div
+              className="relative w-full h-full overflow-hidden flex gap-4 z-10 px-2 preserve-3d transition-transform duration-700"
+              style={{ transform: 'rotateY(-9deg) rotateX(3deg)' }}
+            >
 
-            {/* Column 1 */}
-            <div className="w-1/3 overflow-hidden relative">
-              <div className="flex flex-col animate-marquee-vertical hover:[animation-play-state:paused]">
-                {[...col1Media, ...col1Media, ...col1Media].map((item, i) => (
-                  <MediaCard key={`col1-${i}`} item={item} index={i} originalLength={col1Media.length} isHeroVisible={isHeroVisible} />
-                ))}
+              {/* Column 1 */}
+              <div className="w-1/3 overflow-hidden relative" style={{ transform: 'translateZ(0px)' }}>
+                <div className="flex flex-col animate-marquee-vertical hover:[animation-play-state:paused]">
+                  {[...col1Media, ...col1Media].map((item, i) => (
+                    <MediaCard key={`col1-${i}`} item={item} />
+                  ))}
+                </div>
               </div>
-            </div>
 
-            {/* Column 2 */}
-            <div className="w-1/3 overflow-hidden relative pt-20">
-              <div className="flex flex-col animate-marquee-vertical-reverse hover:[animation-play-state:paused]">
-                {[...col2Media, ...col2Media, ...col2Media, ...col2Media].map((item, i) => (
-                  <MediaCard key={`col2-${i}`} item={item} index={i} originalLength={col2Media.length} isHeroVisible={isHeroVisible} />
-                ))}
+              {/* Column 2 (Elevated forward in Z-space) */}
+              <div className="w-1/3 overflow-hidden relative pt-20" style={{ transform: 'translateZ(26px)' }}>
+                <div className="flex flex-col animate-marquee-vertical-reverse hover:[animation-play-state:paused]">
+                  {[...col2Media, ...col2Media].map((item, i) => (
+                    <MediaCard key={`col2-${i}`} item={item} />
+                  ))}
+                </div>
               </div>
-            </div>
 
-            {/* Column 3 */}
-            <div className="w-1/3 overflow-hidden relative pt-10">
-              <div className="flex flex-col animate-marquee-vertical hover:[animation-play-state:paused]">
-                {[...col3Media, ...col3Media, ...col3Media, ...col3Media].map((item, i) => (
-                  <MediaCard key={`col3-${i}`} item={item} index={i} originalLength={col3Media.length} isHeroVisible={isHeroVisible} />
-                ))}
+              {/* Column 3 */}
+              <div className="w-1/3 overflow-hidden relative pt-10" style={{ transform: 'translateZ(-18px)' }}>
+                <div className="flex flex-col animate-marquee-vertical hover:[animation-play-state:paused]">
+                  {[...col3Media, ...col3Media].map((item, i) => (
+                    <MediaCard key={`col3-${i}`} item={item} />
+                  ))}
+                </div>
               </div>
-            </div>
 
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       <div className="absolute bottom-0 left-0 right-0 border-t border-white/5 py-6 overflow-hidden bg-[#091337]/80 backdrop-blur-lg z-20">

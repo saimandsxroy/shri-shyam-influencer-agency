@@ -1,74 +1,100 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaYoutube, FaInstagram, FaLinkedinIn } from 'react-icons/fa';
-import { useInView } from 'react-intersection-observer';
+import Tilt3DCard, { DepthLayer } from '../components/Tilt3DCard';
+import SmartVideo from '../components/SmartVideo';
 
-import { useState } from 'react';
+const igPhones = [
+  { src: '/WhatsApp Video 2026-06-10 at 10.39.13 (1).mp4', label: null, title: 'Instagram Creator Campaign 1' },
+  { src: '/WhatsApp Video 2026-06-10 at 10.39.14 (1).mp4', label: 'Dandruff Routine', title: 'Dandruff Routine Reel' },
+  { src: '/WhatsApp Video 2026-06-10 at 10.39.14 (2).mp4', label: 'ASMR night time routine', title: 'ASMR night time routine Reel' },
+];
 
-const LazyVideo = ({ src, className }) => {
-  const { ref, inView } = useInView({ triggerOnce: true, rootMargin: '200px 0px' });
-  const [isLoading, setIsLoading] = useState(true);
-  const [hasError, setHasError] = useState(false);
+const liPhones = [
+  { src: '/WhatsApp Video 2026-06-10 at 10.39.16.mp4', title: 'LinkedIn Creator Campaign 1' },
+  { src: '/WhatsApp Video 2026-06-10 at 10.39.16 (1).mp4', title: 'LinkedIn Creator Campaign 2' },
+  { src: '/WhatsApp Video 2026-06-10 at 10.39.16 (2).mp4', title: 'LinkedIn Creator Campaign 3' },
+];
+
+const PhoneFan3D = ({ phones }) => {
+  const [activeIdx, setActiveIdx] = useState(1);
 
   return (
-    <div ref={ref} className="w-full h-full relative bg-gray-900">
-      {/* Loading Spinner */}
-      {inView && isLoading && !hasError && (
-        <div className="absolute inset-0 flex items-center justify-center z-10 transition-opacity duration-300">
-           <div className="w-6 h-6 border-2 border-white/20 border-t-white/60 rounded-full animate-spin"></div>
-        </div>
-      )}
+    <div className="relative w-full max-w-[440px] h-full flex justify-center items-center perspective-1400">
+      {phones.map((phone, idx) => {
+        const offset = idx - activeIdx;
+        const isCenter = offset === 0;
+        const wrappedOffset = offset > 1 ? -1 : offset < -1 ? 1 : offset;
+        const rotateY = wrappedOffset * -24;
+        const translateX = wrappedOffset * 112;
+        const translateZ = isCenter ? 65 : -30;
+        const scale = isCenter ? 1 : 0.88;
 
-      {/* Error Fallback */}
-      {inView && hasError && (
-        <div className="absolute inset-0 flex items-center justify-center z-10 text-white/30">
-           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-        </div>
-      )}
-
-      {inView && (
-        <video 
-          src={src} 
-          autoPlay 
-          muted 
-          loop 
-          playsInline 
-          onLoadedData={() => setIsLoading(false)}
-          onError={() => {
-            setIsLoading(false);
-            setHasError(true);
-          }}
-          className={`${className} transition-opacity duration-500 ${isLoading || hasError ? 'opacity-0' : 'opacity-100'}`} 
-        />
-      )}
+        return (
+          <motion.button
+            key={phone.src}
+            type="button"
+            onClick={() => setActiveIdx(idx)}
+            onMouseEnter={() => setActiveIdx(idx)}
+            aria-label={`Focus ${phone.title}`}
+            animate={{
+              x: translateX,
+              z: translateZ,
+              rotateY,
+              scale,
+            }}
+            transition={{ type: 'spring', stiffness: 220, damping: 24 }}
+            style={{
+              transformStyle: 'preserve-3d',
+              zIndex: isCenter ? 30 : 15 - Math.abs(wrappedOffset),
+            }}
+            className="absolute w-[148px] sm:w-[185px] lg:w-[205px] aspect-[9/19] bg-white rounded-[30px] p-[6px] shadow-[0_28px_60px_rgba(0,0,0,0.48)] border-2 border-white/40 overflow-hidden cursor-pointer focus:outline-none"
+          >
+            <div className="w-full h-full rounded-[24px] overflow-hidden bg-black relative">
+              <SmartVideo
+                src={phone.src}
+                title={phone.title}
+                className="w-full h-full object-cover"
+              />
+              {phone.label && (
+                <div className="absolute bottom-3 left-3 right-3 text-[7px] sm:text-[9px] text-white/85 font-medium pointer-events-none drop-shadow-sm bg-black/25 px-1.5 py-0.5 rounded text-left">
+                  {phone.label}
+                </div>
+              )}
+            </div>
+          </motion.button>
+        );
+      })}
     </div>
   );
 };
 
 const PlatformMarketing = () => {
   return (
-    <section className="py-20 lg:py-28 bg-[#f6faff] overflow-hidden">
-      <div className="max-w-[1200px] mx-auto px-6 space-y-16">
+    <section className="pt-20 pb-14 lg:pt-24 lg:pb-16 bg-[#f6faff] overflow-x-clip">
+      <div className="max-w-[1200px] mx-auto px-6 space-y-28 lg:space-y-44 pb-4">
 
-        {/* ─── YOUTUBE SECTION ─── */}
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.8 }}
-          className="relative bg-[#0d0220] rounded-[32px] p-8 lg:p-14 text-white overflow-hidden shadow-2xl border border-white/5"
+        {/* ─── YOUTUBE SECTION (Slide 1 — Static while Slide 2 overlaps) ─── */}
+        <div
+          className="sticky top-[84px] sm:top-[96px] z-10 relative bg-[#0d0220] rounded-[32px] p-8 sm:p-12 lg:p-16 min-h-[480px] sm:min-h-[540px] lg:min-h-[580px] flex items-center text-white overflow-hidden shadow-2xl border border-white/10"
         >
+          <div
+            aria-hidden="true"
+            className="absolute top-0 left-0 right-0 h-[2px] pointer-events-none"
+            style={{ background: 'linear-gradient(90deg, transparent 8%, #ff2a5f 50%, transparent 92%)' }}
+          />
           {/* Subtle glow background */}
           <div className="absolute right-0 top-0 w-96 h-96 bg-red-600/10 blur-[120px] rounded-full pointer-events-none" />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center w-full">
             {/* Left Content Column */}
-            <div className="lg:col-span-7 space-y-6">
+            <div className="lg:col-span-6 space-y-6">
               {/* Header Badge */}
               <div className="inline-flex items-center gap-3 px-5 py-2.5 bg-transparent border-2 border-white/25 rounded-full">
                 <FaYoutube className="text-[#ff0000] w-6 h-6 flex-shrink-0" />
-                <span className="font-display text-[16px] sm:text-[20px] font-bold tracking-tight text-white">
+                <h2 className="font-display text-[16px] sm:text-[20px] font-bold tracking-tight text-white">
                   YouTube Influencer Marketing
-                </span>
+                </h2>
               </div>
 
               {/* Subheading */}
@@ -104,61 +130,69 @@ const PlatformMarketing = () => {
               </div>
             </div>
 
-            {/* Right Media Column */}
-            <div className="lg:col-span-5 flex justify-center items-center relative">
-              {/* Mockup decoration dots */}
+            {/* Right Media Column — Large 3D YouTube Display */}
+            <div className="lg:col-span-6 flex justify-center items-center relative">
               <div className="absolute -top-6 left-6 flex gap-1 font-mono text-[5px] text-white/30 tracking-widest uppercase">
                 . . . . . . . . . . .
               </div>
 
-              {/* YouTube Video Mockup Frame */}
-              <div className="relative w-full max-w-[440px] aspect-[16/10] bg-white rounded-xl p-2.5 shadow-2xl border border-white/10">
-                <div className="relative w-full h-full rounded-lg overflow-hidden bg-black aspect-video">
-                  <LazyVideo
-                    src="/WhatsApp Video 2026-06-10 at 10.39.13.mp4"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
+              <div className="w-full max-w-[560px] h-[350px] sm:h-[410px] lg:h-[455px]">
+                <Tilt3DCard
+                  maxTilt={9}
+                  perspective={1200}
+                  sheenColor="rgba(255, 0, 0, 0.14)"
+                  className="relative w-full h-full bg-white rounded-2xl p-3 shadow-[0_28px_60px_rgba(0,0,0,0.5)] border border-white/20"
+                >
+                  <DepthLayer depth={18} className="w-full h-full flex flex-col">
+                    <div className="relative w-full flex-1 min-h-0 rounded-xl overflow-hidden bg-black">
+                      <SmartVideo
+                        src="/WhatsApp Video 2026-06-10 at 10.39.13.mp4"
+                        title="YouTube Influencer Integration Reel"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
 
-                {/* Mockup UI at the bottom */}
-                <div className="flex justify-between items-center mt-2 px-1">
-                  <div className="w-4 h-4 rounded-full bg-gray-300" />
-                  <div className="flex gap-2.5 flex-1 mx-3">
-                    <div className="h-2 w-14 bg-gray-300 rounded-full" />
-                    <div className="h-2 w-8 bg-gray-200 rounded-full" />
-                  </div>
-                  <div className="flex gap-2">
-                    <div className="w-8 h-2 bg-gray-300 rounded-full" />
-                    <div className="w-6 h-2 bg-gray-200 rounded-full" />
-                  </div>
-                </div>
+                    {/* Mockup UI at the bottom */}
+                    <div className="flex justify-between items-center mt-2 px-1">
+                      <div className="w-4 h-4 rounded-full bg-gray-300" />
+                      <div className="flex gap-2.5 flex-1 mx-3">
+                        <div className="h-2 w-14 bg-gray-300 rounded-full" />
+                        <div className="h-2 w-8 bg-gray-200 rounded-full" />
+                      </div>
+                      <div className="flex gap-2">
+                        <div className="w-8 h-2 bg-gray-300 rounded-full" />
+                        <div className="w-6 h-2 bg-gray-200 rounded-full" />
+                      </div>
+                    </div>
+                  </DepthLayer>
+                </Tilt3DCard>
               </div>
 
-              {/* Small detail triangle decorator at the bottom */}
               <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-white/20 select-none text-[20px] font-light">
                 ▽
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
 
-        {/* ─── INSTAGRAM SECTION ─── */}
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.8 }}
-          className="relative bg-gradient-to-r from-[#833ab4] via-[#de0d40] to-[#fcb045] rounded-[32px] p-8 lg:p-14 text-white overflow-hidden shadow-2xl border border-white/5"
+        {/* ─── INSTAGRAM SECTION (Slide 2 — Overlaps Slide 1, static while Slide 3 overlaps) ─── */}
+        <div
+          className="sticky top-[96px] sm:top-[110px] z-20 relative bg-gradient-to-r from-[#833ab4] via-[#de0d40] to-[#fcb045] rounded-[32px] p-8 sm:p-12 lg:p-16 min-h-[480px] sm:min-h-[540px] lg:min-h-[580px] flex items-center text-white overflow-hidden shadow-[0_-24px_60px_rgba(9,19,55,0.4),0_28px_65px_rgba(0,0,0,0.35)] border border-white/15"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div
+            aria-hidden="true"
+            className="absolute top-0 left-0 right-0 h-[2px] pointer-events-none"
+            style={{ background: 'linear-gradient(90deg, transparent 8%, #ffc201 50%, transparent 92%)' }}
+          />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center w-full">
             {/* Left Content Column */}
-            <div className="lg:col-span-7 space-y-6">
+            <div className="lg:col-span-6 space-y-6">
               {/* Header Badge */}
               <div className="inline-flex items-center gap-3 px-5 py-2.5 bg-transparent border-2 border-white/25 rounded-full">
                 <FaInstagram className="text-white w-6 h-6 flex-shrink-0" />
-                <span className="font-display text-[16px] sm:text-[20px] font-bold tracking-tight text-white">
+                <h2 className="font-display text-[16px] sm:text-[20px] font-bold tracking-tight text-white">
                   Instagram Influencer Marketing
-                </span>
+                </h2>
               </div>
 
               {/* Subheading */}
@@ -194,72 +228,34 @@ const PlatformMarketing = () => {
               </div>
             </div>
 
-            {/* Right Media Column - Three Overlapping Phones */}
-            <div className="lg:col-span-5 flex justify-center items-center h-[280px] sm:h-[350px] relative">
-              <div className="relative w-full max-w-[320px] h-full flex justify-center items-center">
-
-                {/* Left tilted phone */}
-                <div className="absolute left-[-10px] sm:left-[-20px] top-[40px] w-[110px] sm:w-[140px] aspect-[9/19] bg-white rounded-[24px] p-1 shadow-2xl border border-white/20 transform -rotate-12 overflow-hidden z-10 transition-transform hover:scale-105 duration-300">
-                  <div className="w-full h-full rounded-[21px] overflow-hidden bg-black">
-                    <LazyVideo
-                      src="/WhatsApp Video 2026-06-10 at 10.39.13 (1).mp4"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                </div>
-
-                {/* Center front phone */}
-                <div className="absolute w-[125px] sm:w-[155px] aspect-[9/19] bg-white rounded-[28px] p-[5px] shadow-2xl border-2 border-white/40 overflow-hidden z-25 transition-transform hover:scale-105 duration-300">
-                  <div className="w-full h-full rounded-[24px] overflow-hidden bg-black relative">
-                    <LazyVideo
-                      src="/WhatsApp Video 2026-06-10 at 10.39.14 (1).mp4"
-                      className="w-full h-full object-cover"
-                    />
-                    {/* Small user label mockup overlay */}
-                    <div className="absolute bottom-3 left-3 right-3 text-[7px] sm:text-[9px] text-white/80 font-medium pointer-events-none drop-shadow-sm bg-black/10 px-1 py-0.5 rounded">
-                      Dandruff Routine
-                    </div>
-                  </div>
-                </div>
-
-                {/* Right tilted phone */}
-                <div className="absolute right-[-10px] sm:right-[-20px] top-[40px] w-[110px] sm:w-[140px] aspect-[9/19] bg-white rounded-[24px] p-1 shadow-2xl border border-white/20 transform rotate-12 overflow-hidden z-10 transition-transform hover:scale-105 duration-300">
-                  <div className="w-full h-full rounded-[21px] overflow-hidden bg-black relative">
-                    <LazyVideo
-                      src="/WhatsApp Video 2026-06-10 at 10.39.14 (2).mp4"
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="absolute bottom-3 left-2 text-[6px] sm:text-[8px] text-white/70">
-                      ASMR night time routine
-                    </div>
-                  </div>
-                </div>
-
-              </div>
+            {/* Right Media Column - Interactive 3D Phone Fan */}
+            <div className="lg:col-span-6 flex justify-center items-center h-[360px] sm:h-[430px] lg:h-[460px] relative">
+              <PhoneFan3D phones={igPhones} />
             </div>
           </div>
-        </motion.div>
+        </div>
 
-        {/* ─── LINKEDIN SECTION ─── */}
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.8 }}
-          className="relative bg-[#0d5bbb] rounded-[32px] p-8 lg:p-14 text-white overflow-hidden shadow-2xl border border-white/5"
+        {/* ─── LINKEDIN SECTION (Slide 3 — Overlaps Slide 2) ─── */}
+        <div
+          className="sticky top-[108px] sm:top-[124px] z-30 relative bg-[#0d5bbb] rounded-[32px] p-8 sm:p-12 lg:p-16 min-h-[480px] sm:min-h-[540px] lg:min-h-[580px] flex items-center text-white overflow-hidden shadow-[0_-24px_60px_rgba(9,19,55,0.4),0_28px_65px_rgba(0,0,0,0.35)] border border-white/15"
         >
+          <div
+            aria-hidden="true"
+            className="absolute top-0 left-0 right-0 h-[2px] pointer-events-none"
+            style={{ background: 'linear-gradient(90deg, transparent 8%, #38bdf8 50%, transparent 92%)' }}
+          />
           {/* Subtle glow background */}
           <div className="absolute right-0 top-0 w-96 h-96 bg-blue-500/10 blur-[120px] rounded-full pointer-events-none" />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center w-full">
             {/* Left Content Column */}
-            <div className="lg:col-span-7 space-y-6">
+            <div className="lg:col-span-6 space-y-6">
               {/* Header Badge */}
               <div className="inline-flex items-center gap-3 px-5 py-2.5 bg-transparent border-2 border-white/25 rounded-full">
                 <FaLinkedinIn className="text-white w-5 h-5 flex-shrink-0" />
-                <span className="font-display text-[16px] sm:text-[20px] font-bold tracking-tight text-white">
+                <h2 className="font-display text-[16px] sm:text-[20px] font-bold tracking-tight text-white">
                   LinkedIn Influencer Marketing
-                </span>
+                </h2>
               </div>
 
               {/* Subheading */}
@@ -277,7 +273,7 @@ const PlatformMarketing = () => {
                 </a>
               </div>
 
-              {/* Bullets grid (Grynow bullet options) */}
+              {/* Bullets grid */}
               <div className="grid grid-cols-2 gap-x-6 gap-y-3 pt-4 border-t border-white/10">
                 {[
                   'Brand Awareness',
@@ -297,44 +293,12 @@ const PlatformMarketing = () => {
               </div>
             </div>
 
-            {/* Right Media Column - Three Overlapping LinkedIn Phones */}
-            <div className="lg:col-span-5 flex justify-center items-center h-[280px] sm:h-[350px] relative">
-              <div className="relative w-full max-w-[320px] h-full flex justify-center items-center">
-
-                {/* Left tilted phone */}
-                <div className="absolute left-[-15px] sm:left-[-25px] top-[40px] w-[105px] sm:w-[135px] aspect-[9/19] bg-white rounded-[24px] p-1 shadow-2xl border border-white/20 transform -rotate-12 overflow-hidden z-10 transition-transform hover:scale-105 duration-300">
-                  <div className="w-full h-full rounded-[21px] overflow-hidden bg-black">
-                    <LazyVideo
-                      src="/WhatsApp Video 2026-06-10 at 10.39.16.mp4"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                </div>
-
-                {/* Center front phone */}
-                <div className="absolute w-[120px] sm:w-[150px] aspect-[9/19] bg-white rounded-[28px] p-[5px] shadow-2xl border-2 border-white/40 overflow-hidden z-25 transition-transform hover:scale-105 duration-300">
-                  <div className="w-full h-full rounded-[24px] overflow-hidden bg-black">
-                    <LazyVideo
-                      src="/WhatsApp Video 2026-06-10 at 10.39.16 (1).mp4"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                </div>
-
-                {/* Right tilted phone */}
-                <div className="absolute right-[-15px] sm:right-[-25px] top-[40px] w-[105px] sm:w-[135px] aspect-[9/19] bg-white rounded-[24px] p-1 shadow-2xl border border-white/20 transform rotate-12 overflow-hidden z-10 transition-transform hover:scale-105 duration-300">
-                  <div className="w-full h-full rounded-[21px] overflow-hidden bg-black">
-                    <LazyVideo
-                      src="/WhatsApp Video 2026-06-10 at 10.39.16 (2).mp4"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                </div>
-
-              </div>
+            {/* Right Media Column - Interactive 3D LinkedIn Phone Fan */}
+            <div className="lg:col-span-6 flex justify-center items-center h-[360px] sm:h-[430px] lg:h-[460px] relative">
+              <PhoneFan3D phones={liPhones} />
             </div>
           </div>
-        </motion.div>
+        </div>
 
       </div>
     </section>

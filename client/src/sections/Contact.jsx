@@ -1,89 +1,42 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { FiCopy, FiCheck, FiX } from 'react-icons/fi';
+import Tilt3DCard, { DepthLayer } from '../components/Tilt3DCard';
 
 const Contact = () => {
-  const [activeTab, setActiveTab] = useState('brands');
-  const [formData, setFormData] = useState({
-    name: '',
-    brand: '',
-    email: '',
-    phone: '',
-    country: 'IN',
-    message: '',
-    marketingConsent: false,
-    recaptchaChecked: false
-  });
-  const [status, setStatus] = useState({ loading: false, success: false, error: '' });
-  const [errors, setErrors] = useState({});
+  const [draftBrief, setDraftBrief] = useState('');
+  const [copiedBrief, setCopiedBrief] = useState(false);
 
-  const validate = () => {
-    const errs = {};
-    if (!formData.name.trim()) {
-      errs.name = activeTab === 'brands' ? 'Brand Name is required' : 'Creator Name is required';
-    }
-    if (!formData.email.trim()) {
-      errs.email = 'Email is required';
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      errs.email = 'Invalid email address';
-    }
-    if (!formData.message.trim()) {
-      errs.message = 'Message is required';
-    }
-    if (!formData.recaptchaChecked) {
-      errs.recaptcha = 'Please verify that you are not a robot';
-    }
-    setErrors(errs);
-    return Object.keys(errs).length === 0;
-  };
-
-  const handleChange = (e) => {
-    const { name, value, type, checked } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: type === 'checkbox' ? checked : value
-    }));
-    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: '' }));
-  };
-
-  const handleSubmit = async (e) => {
-    if (e && e.preventDefault) e.preventDefault();
-    if (!validate()) return;
-
-    setStatus({ loading: true, success: false, error: '' });
+  useEffect(() => {
     try {
-      const payload = {
-        name: formData.name,
-        brand: formData.brand,
-        email: formData.email,
-        phone: `${formData.country} ${formData.phone}`,
-        service: activeTab === 'brands' ? 'Brand Campaign' : 'Creator Partnership',
-        budget: 'Not Specified',
-        message: formData.message,
-      };
-      const res = await fetch('http://localhost:5000/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      if (!res.ok) throw new Error('Failed to send');
-      setStatus({ loading: false, success: true, error: '' });
-      setFormData({
-        name: '',
-        brand: '',
-        email: '',
-        phone: '',
-        country: 'IN',
-        message: '',
-        marketingConsent: false,
-        recaptchaChecked: false
-      });
+      const saved = sessionStorage.getItem('fox_draft_brief');
+      if (saved) setDraftBrief(saved);
     } catch {
-      setStatus({ loading: false, success: false, error: 'Something went wrong. Please try again.' });
+      // Ignore storage read errors
     }
+    const handleBrief = (e) => {
+      if (e.detail) setDraftBrief(e.detail);
+    };
+    window.addEventListener('fox:draft-brief', handleBrief);
+    return () => window.removeEventListener('fox:draft-brief', handleBrief);
+  }, []);
+
+  const handleCopyBrief = () => {
+    if (!draftBrief) return;
+    navigator.clipboard?.writeText(draftBrief).then(() => {
+      setCopiedBrief(true);
+      setTimeout(() => setCopiedBrief(false), 2000);
+    }).catch(() => {});
   };
 
-  const inputClasses = (field) =>
-    `w-full bg-[#f6faff] border ${errors[field] ? 'border-red-500' : 'border-gray-200'} rounded-lg px-4 py-3 font-body text-[14px] text-[#091337] placeholder-gray-400 focus:border-[#504ed8] focus:outline-none transition-colors`;
+  const clearBrief = () => {
+    setDraftBrief('');
+    try {
+      sessionStorage.removeItem('fox_draft_brief');
+    } catch {
+      // Ignore
+    }
+  };
 
   return (
     <section id="contact" className="bg-[#0f1634] text-white py-20 lg:py-28 relative overflow-hidden">
@@ -105,7 +58,7 @@ const Contact = () => {
           </motion.h2>
         </div>
 
-        {/* 3-Column Layout */}
+        {/* Original 3-Column Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
 
           {/* COLUMN 1: Contact Info Boxes (4 cols) */}
@@ -117,7 +70,16 @@ const Contact = () => {
             className="lg:col-span-4 flex flex-col"
           >
             {/* Box 1: India */}
-            <div className="bg-[#091337] border border-white/5 rounded-2xl overflow-hidden shadow-2xl flex flex-col text-left h-full">
+            <Tilt3DCard
+              maxTilt={5}
+              sheenColor="rgba(255, 194, 1, 0.12)"
+              className="relative bg-gradient-to-b from-[#151d40] to-[#091337] border border-white/[0.08] rounded-2xl overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.45)] flex flex-col text-left h-full"
+            >
+              <div
+                aria-hidden="true"
+                className="absolute top-0 left-0 right-0 h-[1.5px] z-20 pointer-events-none"
+                style={{ background: 'linear-gradient(90deg, transparent 8%, #ffc201 50%, transparent 92%)' }}
+              />
               {/* Photo */}
               <div className="relative w-full h-[340px] overflow-hidden flex-shrink-0">
                 <img
@@ -131,7 +93,7 @@ const Contact = () => {
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#091337]" />
               </div>
               {/* Text Content */}
-              <div className="p-6 flex flex-col justify-between flex-1">
+              <DepthLayer depth={16} className="p-6 flex flex-col justify-between flex-1">
                 {/* Founder Info */}
                 <div>
                   <h4 className="text-[11px] text-[#ffc201] font-bold tracking-wider uppercase mb-3">Founder</h4>
@@ -161,8 +123,8 @@ const Contact = () => {
                 {/* Agency & Address Info */}
                 <div>
                   <h3 className="text-[15px] font-bold text-white tracking-tight uppercase">THE HIDDEN FOX CO.</h3>
-                  <span className="text-[12px] text-gray-400 font-medium block mt-1 mb-4">Content Creator & Founder</span>
-                  
+                  <span className="text-[12px] text-gray-400 font-medium block mt-1 mb-4">Content Creator &amp; Founder</span>
+
                   <div className="space-y-3">
                     <div className="flex items-center gap-3">
                       <span className="text-[16px] flex-shrink-0">📍</span>
@@ -182,8 +144,8 @@ const Contact = () => {
                     </div>
                   </div>
                 </div>
-              </div>
-            </div>
+              </DepthLayer>
+            </Tilt3DCard>
           </motion.div>
 
           {/* COLUMN 2: Form Links (4 cols) */}
@@ -194,12 +156,60 @@ const Contact = () => {
             transition={{ duration: 0.6, delay: 0.15 }}
             className="lg:col-span-4"
           >
-            <div className="bg-[#091337] border border-white/5 rounded-2xl p-6 shadow-2xl flex flex-col gap-5 text-left">
+            <div className="relative overflow-hidden bg-gradient-to-b from-[#151d40] to-[#091337] border border-white/[0.08] rounded-2xl p-6 shadow-[0_24px_60px_rgba(0,0,0,0.45)] flex flex-col gap-5 text-left">
+              <div
+                aria-hidden="true"
+                className="absolute top-0 left-0 right-0 h-[1.5px] pointer-events-none"
+                style={{ background: 'linear-gradient(90deg, transparent 8%, #de0d40 50%, transparent 92%)' }}
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-24 pointer-events-none"
+                style={{ background: 'radial-gradient(ellipse 65% 80% at 50% 0%, rgba(222, 13, 64, 0.14), transparent 75%)' }}
+              />
               {/* Header */}
               <div>
                 <h3 className="text-[18px] font-bold text-white tracking-tight">Get In Touch</h3>
                 <p className="text-[13px] text-gray-400 mt-1.5 leading-relaxed">Choose the right form below to connect with us. Each link opens a dedicated Google Form tailored for you.</p>
               </div>
+
+              {/* Pre-filled Brief from Creator Squad / ROI Calculator */}
+              {draftBrief && (
+                <div className="bg-[#504ed8]/15 border border-[#504ed8]/40 rounded-xl p-4 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-label text-[9px] text-[#ffc201] font-bold tracking-wider uppercase">
+                      Your Drafted Campaign Brief
+                    </span>
+                    <button
+                      type="button"
+                      onClick={clearBrief}
+                      aria-label="Clear drafted brief"
+                      className="text-gray-400 hover:text-white transition-colors"
+                    >
+                      <FiX size={14} />
+                    </button>
+                  </div>
+                  <p className="text-[12px] text-gray-200 leading-relaxed break-words">{draftBrief}</p>
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={handleCopyBrief}
+                      className="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded-lg transition-colors"
+                    >
+                      {copiedBrief ? <FiCheck size={12} className="text-green-400" /> : <FiCopy size={12} />}
+                      <span>{copiedBrief ? 'Copied' : 'Copy Brief'}</span>
+                    </button>
+                    <a
+                      href={`https://wa.me/919060293631?text=${encodeURIComponent(draftBrief)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold bg-[#25d366]/20 hover:bg-[#25d366]/30 text-[#4ade80] px-3 py-1.5 rounded-lg transition-colors"
+                    >
+                      WhatsApp →
+                    </a>
+                  </div>
+                </div>
+              )}
 
               {/* Form Links */}
               <div className="flex flex-col gap-3">
@@ -237,7 +247,7 @@ const Contact = () => {
                 >
                   <div>
                     <p className="text-[13px] font-bold">Work With Us</p>
-                    <p className="text-[11px] text-gray-400 mt-0.5">Partnerships, collaborations & opportunities</p>
+                    <p className="text-[11px] text-gray-400 mt-0.5">Partnerships, collaborations &amp; opportunities</p>
                   </div>
                   <span className="text-[18px] group-hover:translate-x-1 transition-transform duration-200">↗</span>
                 </a>
@@ -275,7 +285,12 @@ const Contact = () => {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="lg:col-span-4"
           >
-            <div className="w-full h-full min-h-[400px] lg:min-h-full rounded-2xl overflow-hidden border border-white/5 shadow-2xl relative">
+            <div className="w-full h-full min-h-[400px] lg:min-h-full rounded-2xl overflow-hidden border border-white/[0.08] shadow-[0_24px_60px_rgba(0,0,0,0.45)] relative">
+              <div
+                aria-hidden="true"
+                className="absolute top-0 left-0 right-0 h-[1.5px] z-20 pointer-events-none"
+                style={{ background: 'linear-gradient(90deg, transparent 8%, #38bdf8 50%, transparent 92%)' }}
+              />
               <iframe
                 title="The Hidden Fox Co. Location Map"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14390.875704386766!2d85.12056024921601!3d25.614231267601676!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f29937c52d4f05%3A0x83c1c04d0c173f40!2sPatna%2C%20Bihar!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"

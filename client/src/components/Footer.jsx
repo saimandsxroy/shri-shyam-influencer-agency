@@ -1,13 +1,20 @@
 import { FiInstagram, FiYoutube, FiLinkedin, FiTwitter } from 'react-icons/fi';
 
 const serviceLinks = ['Instagram Campaigns', 'YouTube Integrations', 'Reels & Shorts', 'Celebrity Deals', 'Campaign Analytics', 'Smart Matchmaking'];
-const companyLinks = ['About', 'Influencers', 'Case Studies', 'Blog', 'Careers', 'Contact'];
+const companyLinks = [
+  { label: 'About', href: '#about' },
+  { label: 'Influencers', href: '#influencers' },
+  { label: 'Case Studies', href: '#case-studies' },
+  { label: 'ROI Calculator', href: '#roi-calculator' },
+  { label: 'FAQ', href: '#faq' },
+  { label: 'Contact', href: '#contact' },
+];
 
 const socialLinks = [
-  { icon: FiInstagram, href: 'https://www.instagram.com/thehiddenfox.co?igsh=eTZxdWcxdXh6dDNi&utm_source=qr', label: 'Instagram' },
-  { icon: FiYoutube, href: '#', label: 'YouTube' },
-  { icon: FiLinkedin, href: 'https://www.linkedin.com/in/vivek-mehta-89b38b415/', label: 'LinkedIn' },
-  { icon: FiTwitter, href: '#', label: 'Twitter' },
+  { icon: FiInstagram, href: '#campaigns', label: 'Instagram' },
+  { icon: FiYoutube, href: '#campaigns', label: 'YouTube' },
+  { icon: FiLinkedin, href: '#services', label: 'LinkedIn' },
+  { icon: FiTwitter, href: '#contact', label: 'Twitter' },
 ];
 
 const Footer = () => {
@@ -21,7 +28,7 @@ const Footer = () => {
           {/* Col 1: Brand */}
           <div>
             <div className="mb-4 flex items-center gap-3">
-              <img src="/image%20copy.png" alt="The Hidden Fox Co. Logo" loading="lazy" decoding="async" className="w-10 h-10 flex-shrink-0" />
+              <img src="/image%20copy.png" alt="The Hidden Fox Co. Logo" className="w-10 h-10 flex-shrink-0" />
               <div className="flex flex-col">
                 <div className="flex items-center gap-2">
                   <span className="font-display text-[22px] font-bold text-white leading-none">The Hidden Fox Co.</span>
@@ -75,9 +82,9 @@ const Footer = () => {
             <h4 className="font-label text-[11px] text-white tracking-[0.12em] mb-5">COMPANY</h4>
             <ul className="space-y-3">
               {companyLinks.map((link) => (
-                <li key={link}>
-                  <a href={`#${link.toLowerCase()}`} className="font-body text-[13px] text-gray-400 hover:text-white transition-colors duration-300">
-                    {link}
+                <li key={link.label}>
+                  <a href={link.href} className="font-body text-[13px] text-gray-400 hover:text-white transition-colors duration-300">
+                    {link.label}
                   </a>
                 </li>
               ))}
@@ -115,9 +122,9 @@ const Footer = () => {
             © 2026 The Hidden Fox Co. All rights reserved.
           </p>
           <div className="flex gap-6">
-            <a href="#" className="font-label text-[11px] text-gray-500 hover:text-gray-300 transition-colors">Privacy Policy</a>
-            <a href="#" className="font-label text-[11px] text-gray-500 hover:text-gray-300 transition-colors">Terms</a>
-            <a href="#" className="font-label text-[11px] text-gray-500 hover:text-gray-300 transition-colors">Sitemap</a>
+            <a href="#faq" className="font-label text-[11px] text-gray-500 hover:text-gray-300 transition-colors">FAQ</a>
+            <a href="/llms.txt" className="font-label text-[11px] text-gray-500 hover:text-gray-300 transition-colors">AI Info (llms.txt)</a>
+            <a href="/sitemap.xml" className="font-label text-[11px] text-gray-500 hover:text-gray-300 transition-colors">Sitemap</a>
           </div>
         </div>
       </div>

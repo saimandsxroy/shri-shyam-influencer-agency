@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { FiTrendingUp, FiTarget, FiDollarSign, FiUsers, FiArrowRight } from 'react-icons/fi';
+import Tilt3DCard, { DepthLayer } from '../components/Tilt3DCard';
 
 const platformOptions = [
   { id: 'mix', name: 'Omnichannel Mix', icon: '⚡' },
@@ -117,9 +118,17 @@ const RoiCalculator = () => {
       contactServiceSelect.value = contactServiceVal;
     }
 
-    // Pre-fill message
+    // Pre-fill message & dispatch brief summary for Contact section
     const contactMessageTextarea = document.querySelector('textarea[name="message"]');
     const nicheName = nicheOptions.find((n) => n.id === selectedNiche)?.name || 'General';
+    const brief = `ROI Estimate: Niche ${nicheName} | Channel ${selectedPlatform.toUpperCase()} | Budget ${formatCurrency(budget)} | Est. Views ${formatNumber(metrics.views)} | Est. Return ${formatCurrency(metrics.roi)} (${metrics.roiMultiplier.toFixed(1)}x)`;
+    try {
+      sessionStorage.setItem('fox_draft_brief', brief);
+    } catch {
+      // Ignore storage quota issues
+    }
+    window.dispatchEvent(new CustomEvent('fox:draft-brief', { detail: brief }));
+
     if (contactMessageTextarea) {
       contactMessageTextarea.value = `Hi The Hidden Fox Co. team! I estimated a campaign ROI proposal using your calculator: Niche: ${nicheName}, Platform Focus: ${selectedPlatform.toUpperCase()}, Budget: ${formatCurrency(budget)}. Let's build a customized pitch!`;
     }
@@ -165,7 +174,17 @@ const RoiCalculator = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           
           {/* LEFT: Inputs Panel (7 cols) */}
-          <div className="lg:col-span-7 bg-[#091337]/50 border border-white/5 rounded-3xl p-6 sm:p-10 flex flex-col justify-between space-y-8">
+          <div className="lg:col-span-7 relative overflow-hidden bg-gradient-to-b from-[#171f42]/80 to-[#091337]/85 border border-white/[0.08] rounded-3xl p-6 sm:p-10 flex flex-col justify-between space-y-8 shadow-[0_24px_60px_rgba(0,0,0,0.4)]">
+            <div
+              aria-hidden="true"
+              className="absolute top-0 left-0 right-0 h-[1.5px] pointer-events-none"
+              style={{ background: 'linear-gradient(90deg, transparent 8%, #504ed8 50%, transparent 92%)' }}
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-24 pointer-events-none"
+              style={{ background: 'radial-gradient(ellipse 65% 80% at 50% 0%, rgba(80, 78, 216, 0.18), transparent 75%)' }}
+            />
             
             {/* Input 1: Niche selector */}
             <div className="space-y-4">
@@ -238,14 +257,28 @@ const RoiCalculator = () => {
             
           </div>
 
-          {/* RIGHT: Results Display (5 cols) */}
+          {/* RIGHT: Results Display (5 cols) — 3D Raised Glass Slab */}
           <div className="lg:col-span-5 flex flex-col">
-            <div className="glass-premium rounded-3xl p-8 sm:p-10 flex flex-col justify-between h-full border border-white/10 relative overflow-hidden glow-purple">
+            <Tilt3DCard
+              maxTilt={5}
+              sheenColor="rgba(255, 194, 1, 0.14)"
+              className="bg-gradient-to-b from-[#1a224a]/95 to-[#0b122e]/95 rounded-3xl p-8 sm:p-10 flex flex-col justify-between h-full border border-white/[0.1] relative overflow-hidden glow-purple shadow-[0_24px_60px_rgba(0,0,0,0.5)]"
+            >
+              <div
+                aria-hidden="true"
+                className="absolute top-0 left-0 right-0 h-[1.5px] pointer-events-none"
+                style={{ background: 'linear-gradient(90deg, transparent 8%, #ffc201 50%, transparent 92%)' }}
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-28 pointer-events-none"
+                style={{ background: 'radial-gradient(ellipse 65% 80% at 50% 0%, rgba(255, 194, 1, 0.16), transparent 75%)' }}
+              />
               {/* Decorative side color bars */}
-              <div className="absolute top-0 right-0 w-24 h-24 bg-[#504ed8]/10 blur-[40px] rounded-full" />
-              <div className="absolute bottom-0 left-0 w-24 h-24 bg-[#de0d40]/10 blur-[40px] rounded-full" />
+              <div className="absolute top-0 right-0 w-24 h-24 bg-[#504ed8]/15 blur-[40px] rounded-full" />
+              <div className="absolute bottom-0 left-0 w-24 h-24 bg-[#de0d40]/15 blur-[40px] rounded-full" />
 
-              <div className="space-y-8 relative z-10">
+              <div className="space-y-8 relative z-10 preserve-3d">
                 <div className="flex items-center gap-2 pb-4 border-b border-white/10">
                   <FiTrendingUp className="text-[#ffc201] w-5 h-5" />
                   <h3 className="text-[18px] font-bold tracking-tight">Estimated Campaign ROI</h3>
@@ -299,26 +332,28 @@ const RoiCalculator = () => {
                   </div>
                 </div>
 
-                {/* ROI Output Card */}
-                <div className="bg-white/5 border border-white/10 rounded-2xl p-5 mt-4 flex items-center justify-between">
-                  <div>
-                    <span className="font-label text-[8px] text-gray-400 block tracking-wider uppercase font-bold">Estimated Conversion Value</span>
-                    <motion.span
-                      animate={{ scale: isUpdating ? 0.95 : 1 }}
-                      className="text-2xl font-bold text-[#ffc201]"
-                    >
-                      {formatCurrency(metrics.roi)}
-                    </motion.span>
+                {/* ROI Output Card floating in Z-space */}
+                <DepthLayer depth={26}>
+                  <div className="bg-white/10 border border-white/15 rounded-2xl p-5 mt-4 flex items-center justify-between shadow-[0_12px_30px_rgba(0,0,0,0.3)]">
+                    <div>
+                      <span className="font-label text-[8px] text-gray-300 block tracking-wider uppercase font-bold">Estimated Conversion Value</span>
+                      <motion.span
+                        animate={{ scale: isUpdating ? 0.95 : 1 }}
+                        className="text-2xl font-bold text-[#ffc201]"
+                      >
+                        {formatCurrency(metrics.roi)}
+                      </motion.span>
+                    </div>
+                    <div className="bg-[#ffc201]/15 px-3 py-1.5 rounded-lg border border-[#ffc201]/30 text-center">
+                      <span className="font-label text-[9px] text-[#ffc201] block font-bold leading-none mb-1">ROI INDEX</span>
+                      <span className="text-[14px] font-extrabold text-[#ffc201]">{metrics.roiMultiplier.toFixed(1)}x</span>
+                    </div>
                   </div>
-                  <div className="bg-[#ffc201]/10 px-3 py-1.5 rounded-lg border border-[#ffc201]/20 text-center">
-                    <span className="font-label text-[9px] text-[#ffc201] block font-bold leading-none mb-1">ROI INDEX</span>
-                    <span className="text-[14px] font-extrabold text-[#ffc201]">{metrics.roiMultiplier.toFixed(1)}x</span>
-                  </div>
-                </div>
+                </DepthLayer>
               </div>
 
               {/* Submit to Proposal button */}
-              <div className="pt-8 relative z-10">
+              <DepthLayer depth={20} className="pt-8 relative z-10">
                 <button
                   onClick={handleApplyToContact}
                   className="w-full bg-gradient-to-r from-[#de0d40] to-[#ff2a5f] hover:shadow-[0_10px_25px_rgba(222,13,64,0.35)] text-white text-[12px] font-semibold tracking-wider uppercase py-4 rounded-xl flex items-center justify-center gap-2 group transition-all"
@@ -326,9 +361,9 @@ const RoiCalculator = () => {
                   <span>Lock Budget & Request Pitch</span>
                   <FiArrowRight className="group-hover:translate-x-1.5 transition-transform" />
                 </button>
-              </div>
+              </DepthLayer>
 
-            </div>
+            </Tilt3DCard>
           </div>
 
         </div>

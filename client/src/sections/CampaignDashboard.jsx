@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FiActivity, FiEye, FiArrowUpRight, FiPieChart, FiTrendingUp, FiShoppingBag } from 'react-icons/fi';
+import { useState, useRef } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import { FiActivity, FiEye, FiPieChart, FiTrendingUp, FiShoppingBag } from 'react-icons/fi';
 import { FaInstagram, FaYoutube } from 'react-icons/fa';
 
 const dashboardCampaigns = [
@@ -98,7 +98,15 @@ const dashboardCampaigns = [
 
 const CampaignDashboard = () => {
   const [activeTab, setActiveTab] = useState('boat');
+  const dashboardRef = useRef(null);
   const campaign = dashboardCampaigns.find((c) => c.id === activeTab) || dashboardCampaigns[0];
+
+  const { scrollYProgress } = useScroll({
+    target: dashboardRef,
+    offset: ['start end', 'center center'],
+  });
+  const cockpitRotateX = useTransform(scrollYProgress, [0, 1], [10, 0]);
+  const cockpitScale = useTransform(scrollYProgress, [0, 1], [0.96, 1]);
 
   return (
     <section className="bg-[#f6faff] py-20 lg:py-28 text-[#091337]">
@@ -144,14 +152,17 @@ const CampaignDashboard = () => {
           ))}
         </div>
 
-        {/* High-Fidelity Mockup Container */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="bg-[#091337] border border-white/10 rounded-[32px] overflow-hidden shadow-2xl relative"
-        >
+        {/* High-Fidelity 3D Cockpit Mockup Container */}
+        <div ref={dashboardRef} className="perspective-1400">
+          <motion.div
+            style={{ rotateX: cockpitRotateX, scale: cockpitScale, transformStyle: 'preserve-3d' }}
+            className="bg-[#091337] border border-white/[0.1] rounded-[32px] overflow-hidden shadow-[0_30px_70px_rgba(9,19,55,0.4)] relative will-change-transform"
+          >
+            <div
+              aria-hidden="true"
+              className="absolute top-0 left-0 right-0 h-[1.5px] z-20 pointer-events-none"
+              style={{ background: 'linear-gradient(90deg, transparent 10%, #38bdf8 50%, transparent 90%)' }}
+            />
           {/* Dashboard Header Bar */}
           <div className="bg-[#0f1634] px-6 sm:px-8 py-5 border-b border-white/5 flex flex-col sm:flex-row justify-between sm:items-center gap-3">
             <div>
@@ -363,7 +374,8 @@ const CampaignDashboard = () => {
             </div>
 
           </div>
-        </motion.div>
+          </motion.div>
+        </div>
 
       </div>
     </section>
