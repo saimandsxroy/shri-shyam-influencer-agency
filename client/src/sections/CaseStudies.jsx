@@ -18,9 +18,9 @@ const caseStudies = [
     platforms: ['YouTube', 'Instagram'],
     influencers: 48,
     days: 30,
-    accent: '#de0d40',
-    topLine: 'linear-gradient(90deg, transparent 6%, #de0d40 45%, #504ed8 80%, transparent 95%)',
-    glow: 'rgba(222, 13, 64, 0.22)',
+    accent: '#D92B04',
+    topLine: 'linear-gradient(90deg, transparent 6%, #D92B04 45%, #FF6A00 80%, transparent 95%)',
+    glow: 'rgba(217, 43, 4, 0.24)',
   },
   {
     brand: 'Nykaa',
@@ -125,11 +125,11 @@ const CaseStudyVideo = ({ src, poster, inViewport, onView, accent, tiltDirection
         <Tilt3DCard
           maxTilt={7}
           scaleOnHover={1.02}
-          sheenColor="rgba(255, 255, 255, 0.14)"
-          className="relative w-full rounded-[22px] overflow-hidden bg-[#060914] border border-white/15 cursor-pointer group"
+          sheenColor="rgba(255, 106, 0, 0.14)"
+          className="relative w-full rounded-[22px] overflow-hidden bg-[#240A03] border border-[#240A03]/15 cursor-pointer group"
           style={{
             aspectRatio: '16/10',
-            boxShadow: `0 25px 60px rgba(0, 0, 0, 0.55), 0 0 36px ${accent}2a`,
+            boxShadow: `0 20px 50px rgba(36, 10, 3, 0.18), 0 0 32px ${accent}22`,
           }}
           onClick={onView}
         >
@@ -157,7 +157,7 @@ const CaseStudyVideo = ({ src, poster, inViewport, onView, accent, tiltDirection
           {/* Center floating play orb */}
           <DepthLayer depth={36} className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/25">
             <div className="w-16 h-16 rounded-full bg-white/95 flex items-center justify-center shadow-2xl transform scale-90 group-hover:scale-100 transition-transform duration-300">
-              <svg className="w-6 h-6 text-[#091337] ml-1" fill="currentColor" viewBox="0 0 24 24">
+              <svg className="w-6 h-6 text-[#240A03] ml-1" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M8 5v14l11-7z" />
               </svg>
             </div>
@@ -183,18 +183,25 @@ const CaseStudyItem = ({ study, index, onView }) => {
     >
       <div className="flex items-center justify-between gap-4 mb-3">
         <span
-          className="inline-flex items-center gap-2 font-label text-[11px] tracking-[0.14em] font-bold px-3.5 py-1 rounded-full bg-white/5 border border-white/10"
-          style={{ color: study.accent === '#de0d40' ? '#ff5f87' : study.accent }}
+          className="inline-flex items-center gap-2 font-label text-[11px] tracking-[0.14em] font-bold px-3.5 py-1 rounded-full bg-[#FFF3E2] border border-[#240A03]/12"
+          style={{
+            color:
+              study.accent === '#10b981'
+                ? '#047857'
+                : study.accent === '#ec4899'
+                ? '#be185d'
+                : '#D92B04',
+          }}
         >
           <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: study.accent }} />
           {study.brand.toUpperCase()}
         </span>
-        <span className="font-mono text-[12px] text-white/30 font-bold tracking-widest">
+        <span className="font-mono text-[12px] text-[#240A03]/35 font-bold tracking-widest">
           0{index + 1} / 0{caseStudies.length}
         </span>
       </div>
 
-      <h3 className="text-[26px] sm:text-[34px] font-bold text-white tracking-tight mb-6 leading-tight">
+      <h3 className="text-[26px] sm:text-[34px] font-bold text-[#240A03] tracking-tight mb-6 leading-tight">
         {study.campaign}
       </h3>
 
@@ -203,17 +210,17 @@ const CaseStudyItem = ({ study, index, onView }) => {
         {study.metrics.map((m) => (
           <div
             key={m.label}
-            className="relative overflow-hidden rounded-2xl bg-white/[0.04] border border-white/10 p-3.5 sm:p-4 hover:-translate-y-1 hover:border-white/25 transition-all duration-300 shadow-lg"
+            className="relative overflow-hidden rounded-2xl bg-white border border-[#240A03]/10 p-3.5 sm:p-4 hover:-translate-y-1 hover:border-[#FF6A00]/40 transition-all duration-300 shadow-md"
           >
             <div
               aria-hidden="true"
-              className="absolute top-0 left-0 right-0 h-[1.5px]"
+              className="absolute top-0 left-0 right-0 h-[2px]"
               style={{ background: study.topLine }}
             />
-            <span className="block text-[20px] sm:text-[26px] lg:text-[28px] font-bold tracking-tight leading-none text-transparent bg-clip-text bg-gradient-to-r from-white via-[#ffc201] to-[#ff6b8b]">
+            <span className="block text-[20px] sm:text-[26px] lg:text-[28px] font-bold tracking-tight leading-none text-transparent bg-clip-text bg-gradient-to-r from-[#240A03] via-[#B81D06] to-[#FF6A00]">
               {m.value}
             </span>
-            <span className="font-label text-[9px] text-gray-400 mt-1.5 block tracking-wider">
+            <span className="font-label text-[9px] text-[#7A3E24] mt-1.5 block tracking-wider">
               {m.label}
             </span>
           </div>
@@ -222,11 +229,11 @@ const CaseStudyItem = ({ study, index, onView }) => {
 
       <div className="flex flex-wrap items-center gap-2 mb-7">
         {study.platforms.map((p) => (
-          <span key={p} className="font-label text-[10px] text-gray-200 bg-white/5 border border-white/15 rounded-full px-3.5 py-1 font-semibold">
+          <span key={p} className="font-label text-[10px] text-[#5A2C1B] bg-[#FFF5E8] border border-[#240A03]/12 rounded-full px-3.5 py-1 font-semibold">
             {p}
           </span>
         ))}
-        <span className="font-label text-[10px] text-gray-400 font-semibold ml-1">
+        <span className="font-label text-[10px] text-[#7A3E24] font-semibold ml-1">
           · {study.influencers} Influencers · {study.days} Days
         </span>
       </div>
@@ -234,7 +241,7 @@ const CaseStudyItem = ({ study, index, onView }) => {
       <div>
         <button
           onClick={() => onView(study)}
-          className="inline-flex items-center gap-2 text-[13px] font-bold tracking-wide text-white bg-gradient-to-r from-[#de0d40] to-[#504ed8] hover:shadow-[0_10px_28px_rgba(222,13,64,0.35)] px-6 py-3 rounded-xl transition-all duration-300 cursor-pointer group"
+          className="inline-flex items-center gap-2 text-[13px] font-bold tracking-wide text-white bg-gradient-to-r from-[#FF6A00] to-[#D92B04] hover:shadow-[0_10px_28px_rgba(217,43,4,0.38)] px-6 py-3 rounded-xl transition-all duration-300 cursor-pointer group"
         >
           <span>View Full Case Study</span>
           <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
@@ -269,7 +276,7 @@ const CaseStudyItem = ({ study, index, onView }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-50px' }}
       transition={{ duration: 0.65 }}
-      className={`relative overflow-hidden rounded-[32px] p-6 sm:p-10 lg:p-12 bg-gradient-to-b from-[#151d42]/95 to-[#0b112c]/95 border border-white/[0.09] shadow-[0_28px_70px_rgba(0,0,0,0.45)] ${
+      className={`relative overflow-hidden rounded-[32px] p-6 sm:p-10 lg:p-12 bg-gradient-to-b from-white/95 to-[#FFF7EC]/95 border border-[#240A03]/10 shadow-[0_24px_60px_rgba(36,10,3,0.10)] ${
         index > 0 ? 'mt-10 lg:mt-12' : ''
       }`}
     >
@@ -311,10 +318,14 @@ const CaseStudies = () => {
 
   return (
     <>
-      <section id="case-studies" className="bg-[#091337] py-20 lg:py-28 text-white relative overflow-hidden border-t border-white/10">
+      <section
+        id="case-studies"
+        style={{ background: 'linear-gradient(180deg, #FFF3E2 0%, #FFE4C2 55%, #FFF5E8 100%)' }}
+        className="py-20 lg:py-28 text-[#240A03] relative overflow-hidden border-t border-[#240A03]/10"
+      >
         {/* Ambient Background Glows */}
-        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-[#504ed8]/12 blur-[140px] rounded-full pointer-events-none" />
-        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-[#de0d40]/10 blur-[140px] rounded-full pointer-events-none" />
+        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-[#FF6A00]/10 blur-[140px] rounded-full pointer-events-none" />
+        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-[#D92B04]/10 blur-[140px] rounded-full pointer-events-none" />
 
         <div className="max-w-[1200px] mx-auto px-6 relative z-10">
           <div className="text-center mb-16">
@@ -322,7 +333,7 @@ const CaseStudies = () => {
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
-              className="font-label text-[12px] text-[#ffc201] tracking-[0.18em] mb-4 block font-bold"
+              className="font-label text-[12px] text-[#D92B04] tracking-[0.18em] mb-4 block font-bold"
             >
               CASE STUDIES
             </motion.span>
@@ -334,10 +345,10 @@ const CaseStudies = () => {
               transition={{ delay: 0.1, duration: 0.6 }}
               className="text-[36px] sm:text-[44px] lg:text-[52px] font-semibold tracking-tight leading-[1.1]"
             >
-              <span className="block text-white">
+              <span className="block text-[#240A03]">
                 Campaigns That Delivered
               </span>
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#ffc201] via-[#ff5f87] to-[#de0d40]">
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#FF6A00] via-[#E84208] to-[#B81D06]">
                 Real ROI.
               </span>
             </motion.h2>

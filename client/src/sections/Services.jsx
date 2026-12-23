@@ -8,58 +8,58 @@ const services = [
   {
     icon: FiInstagram,
     title: 'Instagram Campaigns & Reels',
-    desc: 'Hyper-targeted influencer campaigns, product seedings, and video reels designed to trend and convert views into buyers.',
+    desc: 'Hyper-targeted influencer hiring, product advertising seedings, and brand collaboration reels engineered to trend and convert viewers into buyers.',
     stat: '3.8x Avg engagement lift',
     accentColor: '#e1306c',
     gradientBar: 'linear-gradient(90deg, transparent 5%, #833ab4 30%, #e1306c 55%, #fcb045 85%, transparent 98%)',
     iconBg: 'from-[#833ab4] via-[#fd1d1d] to-[#fcb045]',
-    pillBg: 'bg-pink-500/15 text-pink-300 border-pink-400/30',
+    pillBg: 'bg-pink-500/10 text-pink-700 border-pink-400/35',
   },
   {
     icon: FiYoutube,
     title: 'YouTube Creator Integrations',
-    desc: 'Long-form dedicated reviews, product integrations, and storytelling with top-tier Indian tech, gaming, and lifestyle creators.',
+    desc: 'Dedicated product reviews, movie & short film trailer shoutouts, and brand storytelling with top Indian tech, gaming, and lifestyle creators.',
     stat: '100M+ Campaign reach',
     accentColor: '#ff0000',
     gradientBar: buildBarGradient('#ff2a5f'),
     iconBg: 'from-[#ef4444] to-[#dc2626]',
-    pillBg: 'bg-red-500/15 text-red-300 border-red-400/30',
+    pillBg: 'bg-red-500/10 text-red-700 border-red-400/35',
   },
   {
     icon: FiLinkedin,
-    title: 'LinkedIn Thought Leadership',
-    desc: 'Connect B2B brands and fintech SaaS with verified industry experts, startup founders, and corporate influencers.',
+    title: 'LinkedIn & Business Partnerships',
+    desc: 'Connect B2B companies, SaaS founders, and fintech brands with verified industry leaders for strategic business partnerships and qualified pipeline.',
     stat: 'High-quality B2B leads',
-    accentColor: '#38bdf8',
-    iconBg: 'from-[#0077b5] to-[#38bdf8]',
-    pillBg: 'bg-sky-500/15 text-sky-300 border-sky-400/30',
+    accentColor: '#0284c7',
+    iconBg: 'from-[#0077b5] to-[#0284c7]',
+    pillBg: 'bg-sky-500/10 text-sky-700 border-sky-400/35',
   },
   {
     icon: FiSmile,
-    title: 'Meme Marketing & Amplification',
-    desc: 'Viral meme pages orchestration, cultural hijacking, and micro-content coordination to drive buzz and massive search query spikes.',
+    title: 'Meme, Film & Viral Amplification',
+    desc: 'High-velocity meme networks and cultural campaigns for product launches, theatrical movie releases, and short film buzz.',
     stat: '3x Average virality rate',
-    accentColor: '#ffc201',
+    accentColor: '#f59e0b',
     iconBg: 'from-[#f59e0b] to-[#ffc201]',
-    pillBg: 'bg-amber-500/15 text-amber-300 border-amber-400/30',
+    pillBg: 'bg-amber-500/15 text-amber-800 border-amber-400/40',
   },
   {
     icon: FiTrendingUp,
-    title: 'Celebrity Endorsements',
-    desc: 'End-to-end celebrity tie-ups, negotiations, media rights, and mega scale branding campaigns with stars and athletes.',
+    title: 'Celebrity & OTT Endorsements',
+    desc: 'End-to-end celebrity deals, cinema & OTT brand integrations, media rights, and large-scale talent partnerships with stars and creators.',
     stat: '200+ Deals closed',
-    accentColor: '#8b5cf6',
-    iconBg: 'from-[#504ed8] to-[#a855f7]',
-    pillBg: 'bg-violet-500/15 text-violet-300 border-violet-400/30',
+    accentColor: '#FF6A00',
+    iconBg: 'from-[#FF6A00] to-[#B81D06]',
+    pillBg: 'bg-orange-500/12 text-[#B81D06] border-[#FF6A00]/35',
   },
   {
     icon: FiCpu,
-    title: 'AI Dashboard & Matchmaking',
-    desc: 'Real-time campaign reporting tracking ROAS, demographics analysis, and smart influencer matches with no manual overhead.',
+    title: 'AI Dashboard & Influencer Hiring',
+    desc: 'Vetted influencer hiring, demographic matchmaking, and real-time ROAS analytics for product ads and brand collaborations.',
     stat: '100% Transparent logs',
     accentColor: '#10b981',
     iconBg: 'from-[#059669] to-[#10b981]',
-    pillBg: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+    pillBg: 'bg-emerald-500/10 text-emerald-700 border-emerald-400/35',
   },
 ];
 
@@ -75,11 +75,11 @@ const ServiceCardBody = ({ service }) => (
         <service.icon size={23} />
       </div>
 
-      <h3 className="text-[18px] sm:text-[19px] font-bold tracking-tight text-white mb-2.5">
+      <h3 className="text-[18px] sm:text-[19px] font-bold tracking-tight text-[#240A03] mb-2.5">
         {service.title}
       </h3>
 
-      <p className="text-[13.5px] sm:text-[14px] text-gray-300 leading-[1.65] mb-5">
+      <p className="text-[13.5px] sm:text-[14px] text-[#5A2C1B] leading-[1.65] mb-5">
         {service.desc}
       </p>
     </div>
@@ -132,35 +132,37 @@ const Services = () => {
     <section
       id="services"
       ref={sectionRef}
-      className="relative bg-[#070b1e] py-20 lg:py-28 text-white overflow-hidden select-none border-t border-white/10"
+      style={{ background: 'linear-gradient(180deg, #FFF3E2 0%, #FFE6C7 55%, #FFF5E8 100%)' }}
+      className="relative py-20 lg:py-28 text-[#240A03] overflow-hidden select-none border-t border-[#240A03]/10"
     >
       <AuroraBackdrop
         accentColor={activeService.accentColor}
         primaryPos="15% 25%"
-        primaryAlpha={0.28}
+        primaryAlpha={0.14}
         primaryStop="68%"
         secondaryPos="85% 75%"
-        secondaryAlpha={0.22}
+        secondaryAlpha={0.11}
         secondaryStop="68%"
         centerPos="50% 58%"
-        centerAlpha="26"
+        centerAlpha="16"
       />
 
       <div className="max-w-[1280px] mx-auto px-6 relative z-10">
         <SectionHeader
           wrapperClassName="text-center mb-10 lg:mb-14 max-w-3xl mx-auto"
           eyebrow="OUR PLATFORMS & SERVICES"
+          eyebrowClassName="font-label text-[12px] text-[#D92B04] tracking-[0.18em] mb-4 block font-bold"
           titleDuration={0.6}
-          titleClassName="text-[36px] sm:text-[44px] lg:text-[52px] font-semibold tracking-tight leading-[1.1] text-white mb-5"
+          titleClassName="text-[36px] sm:text-[44px] lg:text-[52px] font-semibold tracking-tight leading-[1.1] text-[#240A03] mb-5"
           title={
             <>
               Data-Driven Marketing Across{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ffc201] via-[#ff5f87] to-[#8b5cf6] underline decoration-[#de0d40] underline-offset-8">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF6A00] via-[#E84208] to-[#B81D06] underline decoration-[#FF6A00] underline-offset-8">
                 Every Channel.
               </span>
             </>
           }
-          subtitle="We deploy targeted campaigns across premium platforms, connecting your brand with the creators your customers follow every single day."
+          subtitle="India's brand collaboration and meme marketing agency — from micro-influencer hiring and product ads to celebrity endorsements, movie promotions, and B2B partnerships."
         />
 
         {/* ─── 3D Continuous Elliptical Orbit Stage ─── */}
@@ -168,10 +170,10 @@ const Services = () => {
           {/* Glowing 3D Orbital Ring Floor */}
           <div
             aria-hidden="true"
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[740px] lg:w-[920px] h-[300px] sm:h-[420px] rounded-full border border-white/15 pointer-events-none"
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[740px] lg:w-[920px] h-[300px] sm:h-[420px] rounded-full border border-[#FF6A00]/25 pointer-events-none"
             style={{
               transform: 'translate(-50%, -40%) rotateX(72deg)',
-              boxShadow: `inset 0 0 70px ${activeService.accentColor}26, 0 0 50px rgba(80, 78, 216, 0.18)`,
+              boxShadow: `inset 0 0 70px ${activeService.accentColor}1c, 0 0 45px rgba(255, 106, 0, 0.14)`,
             }}
           />
 
@@ -210,10 +212,10 @@ const Services = () => {
                   opacity={opacity}
                   isActive={idx === frontIdx || hoveredIdx === idx}
                   cardClassName="group w-[265px] sm:w-[320px] lg:w-[350px] min-h-[290px] sm:min-h-[315px] rounded-2xl p-6 sm:p-7 transition-all duration-300 flex flex-col justify-between"
-                  activeBoxShadow={`0 28px 65px rgba(0, 0, 0, 0.55), 0 0 38px ${service.accentColor}45`}
-                  inactiveBoxShadow="0 16px 40px rgba(0, 0, 0, 0.45)"
+                  activeBoxShadow={`0 24px 56px rgba(36, 10, 3, 0.14), 0 0 32px ${service.accentColor}26`}
+                  inactiveBoxShadow="0 14px 36px rgba(36, 10, 3, 0.08)"
                   barBackground={service.gradientBar || buildBarGradient(service.accentColor)}
-                  glowColor={`${service.accentColor}2e`}
+                  glowColor={`${service.accentColor}22`}
                   glowHeightClass="h-28"
                   glowOpacityClass="opacity-80"
                 >
@@ -233,8 +235,8 @@ const Services = () => {
               onClick={() => bringToFront(idx)}
               className={`px-3.5 py-1.5 rounded-full font-label text-[10px] font-semibold border transition-all duration-300 ${
                 idx === frontIdx
-                  ? 'bg-gradient-to-r from-[#de0d40] to-[#504ed8] text-white border-transparent shadow-lg'
-                  : 'bg-white/5 text-gray-300 border-white/10 hover:border-white/30 hover:text-white'
+                  ? 'bg-gradient-to-r from-[#FF6A00] to-[#B81D06] text-white border-transparent shadow-md'
+                  : 'bg-white/80 text-[#5A2C1B] border-[#240A03]/12 hover:border-[#FF6A00]/45 hover:text-[#240A03]'
               }`}
             >
               {s.title}

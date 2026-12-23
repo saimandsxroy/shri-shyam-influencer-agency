@@ -37,7 +37,7 @@ const EDGES = (() => {
   return list;
 })();
 
-const PALETTE = ['#de0d40', '#504ed8', '#ffc201'];
+const PALETTE = ['#D92B04', '#FF6A00', '#FFB020'];
 
 /**
  * Lightweight 3D perspective canvas rendering a faceted geometric prism
@@ -219,7 +219,7 @@ const Hero3DBackdrop = () => {
           const front = Math.max(0.15, Math.min(1, 0.65 - avgZ / (crystalRadius * 2)));
 
           ctx.globalAlpha = front * 0.32;
-          ctx.strokeStyle = i % 3 === 0 ? '#de0d40' : i % 3 === 1 ? '#504ed8' : '#ffc201';
+          ctx.strokeStyle = i % 3 === 0 ? '#D92B04' : i % 3 === 1 ? '#FF6A00' : '#FFB020';
           ctx.lineWidth = 1.15;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);

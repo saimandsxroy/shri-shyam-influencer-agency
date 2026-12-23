@@ -1,243 +1,234 @@
-import { motion } from 'framer-motion';
-import { FiUsers, FiTrendingUp } from 'react-icons/fi';
-import { FaInstagram, FaYoutube, FaLinkedinIn } from 'react-icons/fa';
-import Tilt3DCard, { DepthLayer } from '../components/Tilt3DCard';
+import { useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { FaInstagram, FaLinkedinIn, FaCrown } from 'react-icons/fa';
+import { FiArrowUpRight } from 'react-icons/fi';
 
-const founderHighlights = [
-  'Founded and scaled an influencer marketing agency.',
-  'Built a growing network of creators across All over world.',
-  'Managed creator onboarding and collaboration opportunities.',
-  'Supported brands with influencer discovery and campaign execution.',
+const leadershipTeam = [
+  {
+    name: 'Himanshu',
+    role: 'Head of Brand Partnerships',
+    image: '/team/himanshu-full.jpg',
+    webpImage: '/team/himanshu-full.webp',
+    width: 485,
+    height: 500,
+    featured: false,
+    linkedinUrl: 'https://www.linkedin.com/in/himanshu-thfc-54b039417/',
+    instagramUrl: '',
+  },
+  {
+    name: 'Vivek Mehta',
+    role: 'Founder',
+    image: '/team/vivek-full.jpg',
+    webpImage: '/team/vivek-full.webp',
+    width: 456,
+    height: 472,
+    featured: true,
+    linkedinUrl: 'https://www.linkedin.com/in/vivek-mehta-thfc',
+    instagramUrl: '',
+  },
+  {
+    name: 'Mrinmoy Ghosh',
+    role: 'Co-Founder',
+    image: '/team/mrinmoy-full.jpg',
+    webpImage: '/team/mrinmoy-full.webp',
+    width: 482,
+    height: 504,
+    featured: false,
+    linkedinUrl: 'https://www.linkedin.com/in/mrinmoy-ghosh-894a7b340',
+    instagramUrl: '',
+  },
 ];
 
 const FounderSpotlight = () => {
+  const prefersReducedMotion = useReducedMotion();
+  const [notice, setNotice] = useState('');
+
+  const handleMissingInstagram = (leaderName) => {
+    setNotice(`${leaderName}'s Instagram link will be live soon.`);
+    setTimeout(() => setNotice(''), 2400);
+  };
+
   return (
     <section
       id="founder"
-      className="relative min-h-screen bg-[#0b1026] text-white overflow-hidden flex items-center"
+      style={{
+        background:
+          'linear-gradient(180deg, #FFF5E8 0%, #FFE4C2 55%, #FFF3E2 100%)',
+      }}
+      className="relative py-20 lg:py-24 text-[#240A03] overflow-hidden border-t border-[#240A03]/10"
     >
-      {/* Full-bleed Ambient Radial Glows */}
+      {/* Subtle Ambient Warm Flame Glows */}
       <div
+        aria-hidden="true"
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(circle at 18% 22%, rgba(80, 78, 216, 0.24), transparent 45%), radial-gradient(circle at 73% 48%, rgba(139, 92, 246, 0.18), transparent 50%), radial-gradient(circle at 30% 85%, rgba(222, 13, 64, 0.12), transparent 50%)',
+            'radial-gradient(ellipse 65% 50% at 50% 15%, rgba(255, 106, 0, 0.14), transparent 65%), radial-gradient(ellipse 45% 40% at 15% 80%, rgba(255, 176, 32, 0.14), transparent 65%), radial-gradient(ellipse 45% 40% at 85% 75%, rgba(217, 43, 4, 0.10), transparent 65%)',
         }}
       />
 
-      <div className="max-w-[1300px] w-full mx-auto px-6 pt-28 pb-16 lg:pt-32 lg:pb-16 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+      <div className="max-w-[1240px] w-full mx-auto px-6 relative z-10">
+        {/* Section Header */}
+        <motion.div
+          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.6 }}
+          className="text-center max-w-2xl mx-auto mb-12 lg:mb-14"
+        >
+          <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/85 border border-[#FF6A00]/25 font-label text-[10.5px] font-bold tracking-[0.2em] text-[#D92B04] shadow-sm mb-4">
+            MEET THE MINDS
+          </span>
 
-          {/* LEFT: Founder Bio, Agency Identity & Direct Contact */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 space-y-7 relative z-10"
-          >
-            {/* Eyebrow Badge */}
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 shadow-md backdrop-blur-sm">
-              <img src="/image%20copy.png" alt="The Hidden Fox Co." className="w-5 h-5 rounded-sm object-contain" />
-              <span className="font-label text-[11px] text-[#ffc201] font-bold tracking-[0.18em] uppercase">
-                THE HIDDEN FOX CO. · FOUNDER
-              </span>
-            </div>
+          <h2 className="text-[36px] sm:text-[46px] lg:text-[52px] font-bold tracking-tight leading-[1.1] text-[#240A03] mb-3.5">
+            Our{' '}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF6A00] via-[#E84208] to-[#B81D06]">
+              Leadership
+            </span>
+          </h2>
 
-            {/* Large Full-Page Headline */}
-            <div>
-              <h2 className="text-[42px] sm:text-[56px] lg:text-[64px] font-bold tracking-tight leading-[1.06] text-white">
-                Content Creator &amp;{' '}
-                <span className="relative inline-block text-transparent bg-clip-text bg-gradient-to-r from-[#ffc201] via-[#ff6b8b] to-[#de0d40]">
-                  Founder.
-                  <span className="absolute left-0 -bottom-1.5 w-full h-[3.5px] rounded-full bg-gradient-to-r from-[#ffc201] to-[#de0d40]" />
-                </span>
-              </h2>
-            </div>
+          <p className="text-[15px] sm:text-[16px] text-[#5A2C1B] leading-relaxed">
+            The creative minds and strategic thinkers behind The Hidden Fox Co.
+          </p>
+        </motion.div>
 
-            {/* Founder Bullets */}
-            <ul className="space-y-3.5 text-[15px] sm:text-[16px] text-gray-300 leading-relaxed list-none pl-0 max-w-[540px]">
-              {founderHighlights.map((point) => (
-                <li key={point} className="flex items-start gap-3">
-                  <span className="mt-2 flex-shrink-0 w-2 h-2 rounded-full bg-[#de0d40] shadow-[0_0_10px_rgba(222,13,64,0.85)]" />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
+        {/* 3 Real Interactive Leadership Cards Featuring Each Leader's Styled Pose Photo */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 lg:gap-7 items-stretch">
+          {leadershipTeam.map((leader, idx) => (
+            <motion.article
+              key={leader.name}
+              initial={
+                prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 26 }
+              }
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{
+                duration: 0.55,
+                delay: idx * 0.1,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className={`group relative rounded-[28px] overflow-hidden bg-gradient-to-b from-white to-[#FFF7EC] border transition-all duration-300 flex flex-col justify-between p-5 sm:p-6 text-center ${
+                leader.featured
+                  ? 'border-[#FF6A00]/65 shadow-[0_24px_60px_rgba(255,106,0,0.18),0_10px_28px_rgba(36,10,3,0.08)] hover:border-[#D92B04] hover:-translate-y-1.5 lg:-mt-2 lg:mb-2'
+                  : 'border-[#240A03]/10 shadow-[0_18px_45px_rgba(36,10,3,0.08)] hover:border-[#FF6A00]/55 hover:-translate-y-1.5 hover:shadow-[0_24px_55px_rgba(255,106,0,0.14)]'
+              }`}
+            >
+              {/* Luminous Top Accent Bar */}
+              <div
+                aria-hidden="true"
+                className="absolute top-0 left-8 right-8 h-[2.5px] rounded-full pointer-events-none"
+                style={{
+                  background: leader.featured
+                    ? 'linear-gradient(90deg, transparent 4%, #FFB020 35%, #FF6A00 65%, #D92B04 90%, transparent 96%)'
+                    : 'linear-gradient(90deg, transparent 10%, #FF6A00 50%, transparent 90%)',
+                }}
+              />
 
-            {/* Direct Info Pills */}
-            <div className="flex flex-wrap gap-3 pt-1">
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-[13px] text-gray-200">
-                <span>📍</span> Patna, Bihar, India
-              </span>
-              <a
-                href="tel:+919060293631"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-[13px] text-white hover:border-[#ffc201]/50 transition-colors"
-              >
-                <span>📞</span> +91 90602 93631
-              </a>
-              <a
-                href="mailto:partnerships@thehiddenfoxco.com"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-[13px] text-gray-200 hover:text-white hover:border-[#504ed8]/60 transition-colors"
-              >
-                <span>✉️</span> partnerships@thehiddenfoxco.com
-              </a>
-            </div>
-
-            {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <a
-                href="https://forms.gle/4n6Fokv6zaYuiSik9"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-[#de0d40] to-[#ff2a5f] hover:shadow-[0_12px_32px_rgba(222,13,64,0.45)] text-white text-[14px] font-semibold px-7 py-4 rounded-xl transition-all duration-300"
-              >
-                <span>Start a Campaign</span>
-                <span>→</span>
-              </a>
-              <a
-                href="#campaigns"
-                className="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/15 text-white text-[14px] font-semibold px-6 py-4 rounded-xl transition-all duration-300"
-              >
-                <span>▶ See Results</span>
-              </a>
-            </div>
-          </motion.div>
-
-          {/* RIGHT: 3D Arched Portrait + External Floating 3D Glass Badges */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 flex justify-center items-center py-4 lg:py-0"
-          >
-            <div className="relative w-full max-w-[460px] sm:max-w-[540px] mx-auto">
-              <Tilt3DCard
-                maxTilt={7}
-                perspective={1100}
-                scaleOnHover={1.012}
-                glare={false}
-                className="relative flex justify-center items-end pt-4 pb-2"
-              >
-                {/* Soft 3D Halo Behind Arch */}
+              {/* Leader Creative Pose Photo Frame */}
+              <div className="relative w-full h-[300px] sm:h-[325px] rounded-2xl overflow-hidden bg-[#FFF8EE] mb-4 flex items-center justify-center">
+                <picture className="w-full h-full flex items-center justify-center">
+                  <source srcSet={leader.webpImage} type="image/webp" />
+                  <img
+                    src={leader.image}
+                    alt={`${leader.name} — ${leader.role} at The Hidden Fox Co.`}
+                    width={leader.width}
+                    height={leader.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-contain object-bottom mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-[1.03] select-none"
+                  />
+                </picture>
+                {/* Soft bottom feather blending seamlessly into card surface */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-x-10 top-6 bottom-6 rounded-t-[220px] bg-gradient-to-b from-[#6d6af0]/20 via-[#de0d40]/10 to-transparent blur-2xl pointer-events-none"
-                  style={{ transform: 'translateZ(-20px)' }}
+                  className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#FFFBF4] to-transparent pointer-events-none"
                 />
+              </div>
 
-                {/* Glowing 3D Arch Portal Frame */}
-                <div
-                  className="relative w-[300px] sm:w-[360px] lg:w-[390px] h-[410px] sm:h-[480px] lg:h-[510px] rounded-t-[200px] rounded-b-[28px] p-[1.5px] shadow-[0_35px_90px_rgba(80,78,216,0.28)]"
-                  style={{
-                    background: 'linear-gradient(180deg, rgba(168,85,247,0.45) 0%, rgba(80,78,216,0.22) 55%, rgba(11,16,38,0.0) 100%)',
-                    transformStyle: 'preserve-3d',
-                  }}
-                >
-                  {/* Inner Arch Container */}
-                  <div className="relative w-full h-full rounded-t-[198px] rounded-b-[26px] overflow-hidden bg-gradient-to-b from-[#1e1a4a] via-[#13173f] to-[#0b1026]">
-                    {/* Founder Portrait — zoomed cleanly onto subject, cropping distracting ceiling sign */}
-                    <img
-                      src="/contact_photo.jpg"
-                      alt="The Hidden Fox Co. Founder — Content Creator & Founder"
-                      className="w-full h-full object-cover object-[52%_68%] scale-[1.24]"
-                    />
+              {/* Leader Identity & Role Badge */}
+              <div className="space-y-2 mb-5">
+                {leader.featured ? (
+                  <span className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-gradient-to-r from-[#FF6A00] via-[#E84208] to-[#D92B04] text-white font-label text-[10px] font-bold tracking-[0.16em] shadow-[0_4px_14px_rgba(217,43,4,0.3)]">
+                    <FaCrown size={11} />
+                    <span>{leader.role}</span>
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#FFF2DF] border border-[#FF6A00]/20 text-[#7A3E24] font-label text-[10px] font-bold tracking-[0.15em]">
+                    {leader.role}
+                  </span>
+                )}
 
-                    {/* Studio-like edge vignette & bottom melt into #0b1026 */}
-                    <div
-                      className="absolute inset-0 pointer-events-none z-10"
-                      style={{
-                        background:
-                          'linear-gradient(to bottom, rgba(11,16,38,0.78) 0%, transparent 24%), linear-gradient(to top, #0b1026 6%, rgba(11,16,38,0.55) 26%, transparent 52%), radial-gradient(ellipse 68% 68% at 50% 50%, transparent 48%, rgba(11,16,38,0.78) 88%, #0b1026 100%)',
-                      }}
-                    />
+                <h3 className="text-[24px] sm:text-[26px] font-bold tracking-tight text-[#240A03] leading-tight">
+                  {leader.name}
+                </h3>
+              </div>
 
-                    {/* Subtle purple/crimson rim sheen inside arch */}
-                    <div
-                      className="absolute inset-0 pointer-events-none z-10"
-                      style={{
-                        boxShadow: 'inset 0 12px 40px rgba(139, 92, 246, 0.16)',
-                      }}
-                    />
-                  </div>
-                </div>
-
-                {/* Floating 3D Stat Card 1 (Mid-Left, outside arch just like reference) */}
-                <DepthLayer
-                  depth={48}
-                  className="absolute top-[115px] sm:top-[130px] -left-2 sm:-left-10 z-30"
-                >
-                  <motion.div
-                    animate={{ y: [0, -6, 0] }}
-                    transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-                    className="flex items-center gap-3.5 px-5 py-3.5 rounded-2xl bg-[#141a38]/80 backdrop-blur-xl border border-white/[0.12] border-r-2 border-r-[#a855f7] shadow-[0_20px_45px_rgba(0,0,0,0.45)]"
+              {/* Fast Interactive Instagram & LinkedIn Action Pills */}
+              <div className="grid grid-cols-2 gap-2.5">
+                {leader.instagramUrl ? (
+                  <a
+                    href={leader.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${leader.name} on Instagram`}
+                    className="group/btn flex items-center justify-between px-3.5 py-2.5 rounded-full bg-white hover:bg-[#FFF8F2] border border-[#240A03]/12 hover:border-[#e1306c]/75 hover:shadow-[0_6px_16px_rgba(225,48,108,0.18)] text-[#240A03] text-[13px] font-semibold transition-all duration-150 ease-out active:scale-[0.98]"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#6d6af0] to-[#a855f7] flex items-center justify-center text-white shadow-md">
-                      <FiUsers size={18} />
-                    </div>
-                    <div>
-                      <p className="text-[15px] font-bold text-white leading-tight">30,000+</p>
-                      <p className="text-[12px] text-emerald-400 font-medium">Verified Creators</p>
-                    </div>
-                  </motion.div>
-                </DepthLayer>
-
-                {/* Floating 3D Stat Card 2 (Top-Right, outside arch edge like reference) */}
-                <DepthLayer
-                  depth={56}
-                  className="absolute top-[52px] sm:top-[64px] -right-2 sm:-right-8 z-30"
-                >
-                  <motion.div
-                    animate={{ y: [0, 7, 0] }}
-                    transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
-                    className="flex items-center gap-3.5 px-5 py-3.5 rounded-2xl bg-[#141a38]/80 backdrop-blur-xl border border-white/[0.12] border-l-2 border-l-emerald-400 shadow-[0_20px_45px_rgba(0,0,0,0.45)]"
+                    <span className="inline-flex items-center gap-2">
+                      <FaInstagram size={15} className="text-[#e1306c] flex-shrink-0" />
+                      <span>Instagram</span>
+                    </span>
+                    <FiArrowUpRight
+                      size={14}
+                      className="text-[#8B4D32] group-hover/btn:text-[#e1306c] group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-all duration-150 flex-shrink-0"
+                    />
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => handleMissingInstagram(leader.name)}
+                    aria-label={`${leader.name} Instagram`}
+                    className="group/btn flex items-center justify-between px-3.5 py-2.5 rounded-full bg-white hover:bg-[#FFF8F2] border border-[#240A03]/12 hover:border-[#e1306c]/75 hover:shadow-[0_6px_16px_rgba(225,48,108,0.18)] text-[#240A03] text-[13px] font-semibold transition-all duration-150 ease-out active:scale-[0.98] cursor-pointer"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400">
-                      <FiTrendingUp size={18} />
-                    </div>
-                    <div>
-                      <p className="text-[15px] font-bold text-white leading-tight">500+ Brands</p>
-                      <p className="text-[12px] text-[#ffc201] font-medium">▲ ₹25Cr+ Executed</p>
-                    </div>
-                  </motion.div>
-                </DepthLayer>
+                    <span className="inline-flex items-center gap-2">
+                      <FaInstagram size={15} className="text-[#e1306c] flex-shrink-0" />
+                      <span>Instagram</span>
+                    </span>
+                    <FiArrowUpRight
+                      size={14}
+                      className="text-[#8B4D32] group-hover/btn:text-[#e1306c] group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-all duration-150 flex-shrink-0"
+                    />
+                  </button>
+                )}
 
-                {/* Floating 3D Vertical Social Dock (Bottom-Left, outside arch like reference) */}
-                <DepthLayer
-                  depth={40}
-                  className="absolute bottom-14 left-0 sm:-left-4 z-30"
+                <a
+                  href={leader.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${leader.name} (${leader.role}) on LinkedIn`}
+                  className="group/btn flex items-center justify-between px-3.5 py-2.5 rounded-full bg-white hover:bg-[#F4F9FF] border border-[#240A03]/12 hover:border-[#0077b5]/80 hover:shadow-[0_6px_16px_rgba(0,119,181,0.20)] text-[#240A03] text-[13px] font-semibold transition-all duration-150 ease-out active:scale-[0.98]"
                 >
-                  <motion.div
-                    animate={{ y: [0, -5, 0] }}
-                    transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-                    className="flex flex-col gap-3 p-3 rounded-2xl bg-[#141a38]/80 backdrop-blur-xl border border-white/[0.12] border-r-2 border-r-[#de0d40] shadow-[0_20px_45px_rgba(0,0,0,0.45)]"
-                  >
-                    <a
-                      href="#campaigns"
-                      aria-label="Instagram Campaigns"
-                      className="w-9 h-9 rounded-lg bg-white/5 hover:bg-[#e1306c]/25 flex items-center justify-center text-gray-200 hover:text-white transition-colors"
-                    >
-                      <FaInstagram size={16} />
-                    </a>
-                    <a
-                      href="#campaigns"
-                      aria-label="YouTube Campaigns"
-                      className="w-9 h-9 rounded-lg bg-white/5 hover:bg-[#ff0000]/25 flex items-center justify-center text-gray-200 hover:text-white transition-colors"
-                    >
-                      <FaYoutube size={16} />
-                    </a>
-                    <a
-                      href="#services"
-                      aria-label="LinkedIn Campaigns"
-                      className="w-9 h-9 rounded-lg bg-white/5 hover:bg-[#0077b5]/25 flex items-center justify-center text-gray-200 hover:text-white transition-colors"
-                    >
-                      <FaLinkedinIn size={15} />
-                    </a>
-                  </motion.div>
-                </DepthLayer>
-              </Tilt3DCard>
-            </div>
-          </motion.div>
+                  <span className="inline-flex items-center gap-2">
+                    <FaLinkedinIn size={14} className="text-[#0077b5] flex-shrink-0" />
+                    <span>LinkedIn</span>
+                  </span>
+                  <FiArrowUpRight
+                    size={14}
+                    className="text-[#8B4D32] group-hover/btn:text-[#0077b5] group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-all duration-150 flex-shrink-0"
+                  />
+                </a>
+              </div>
+            </motion.article>
+          ))}
         </div>
+
+        {notice && (
+          <div
+            role="status"
+            className="mt-6 text-center text-[13px] font-medium text-[#7A3E24]"
+          >
+            {notice}
+          </div>
+        )}
       </div>
     </section>
   );

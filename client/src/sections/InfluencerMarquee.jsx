@@ -1,4 +1,4 @@
-import { useState, useMemo, useRef, useEffect } from 'react';
+import { useState, useMemo, useRef, useEffect, startTransition } from 'react';
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { FiSearch, FiCheck, FiPlus, FiBriefcase, FiArrowRight, FiX } from 'react-icons/fi';
 import { FaInstagram, FaYoutube, FaLinkedinIn, FaTwitter } from 'react-icons/fa';
@@ -20,23 +20,23 @@ const tiers = [
 ];
 
 const creatorsDb = [
-  { name: 'Jyoti Upadhyay', niche: 'beauty', platform: 'Instagram', followers: '50K', engagement: '7.6%', tier: 'micro', reach: '38K', image: '/creators/jyoti_cropped.webp', handle: '@jyoti_upadhyay' },
-  { name: 'Ashutosh Dubey', niche: 'beauty', platform: 'Instagram', followers: '834K', engagement: '6.7%', tier: 'mega', reach: '480K', image: '/creators/ashutosh.webp', handle: '@ashutosh_dubey' },
-  { name: 'Pratham', niche: 'beauty', platform: 'Instagram', followers: '437K', engagement: '8.1%', tier: 'mid', reach: '280K', image: '/creators/pratham.webp', handle: '@pratham_official' },
-  { name: 'Shivi Chaudhary', niche: 'beauty', platform: 'Instagram', followers: '20K', engagement: '9.2%', tier: 'micro', reach: '14K', image: '/creators/shivi.webp', handle: '@shivi_chaudhary' },
-  { name: 'Surbhi Singh', niche: 'beauty', platform: 'Instagram', followers: '6K', engagement: '10.5%', tier: 'micro', reach: '4.2K', image: '/creators/surbhi.webp', handle: '@surbhi_singh' },
-  { name: 'Naina Juneja', niche: 'beauty', platform: 'Instagram', followers: '7K', engagement: '9.8%', tier: 'micro', reach: '4.5K', image: '/creators/naina.webp', handle: '@naina_juneja' },
-  { name: 'Dr. Priyadarsini Sinha', niche: 'beauty', platform: 'Instagram', followers: '26K', engagement: '8.4%', tier: 'micro', reach: '18K', image: '/creators/priya.webp', handle: '@dr_priyadarsini' },
-  { name: 'Bhoomi Sharma', niche: 'beauty', platform: 'Instagram', followers: '3M', engagement: '7.5%', tier: 'mega', reach: '1.8M', image: '/creators/bhoomi.webp', handle: '@bhoomi_sharma' },
-  { name: 'Alishaa rajput', niche: 'beauty', platform: 'Instagram', followers: '5M', engagement: '8.2%', tier: 'mega', reach: '3.1M', image: '/creators/alishaa.webp', handle: '@alishaa_rajput' },
-  { name: 'Mihir', niche: 'beauty', platform: 'Instagram', followers: '1M', engagement: '7.9%', tier: 'mega', reach: '680K', image: '/creators/mihir.webp', handle: '@mihir' },
+  { name: 'Jyoti Upadhyay', niche: 'beauty', platform: 'Instagram', followers: '50K', engagement: '7.6%', tier: 'micro', reach: '38K', image: '/creators/jyoti_cropped.webp', width: 278, height: 346, handle: '@jyoti_upadhyay' },
+  { name: 'Ashutosh Dubey', niche: 'beauty', platform: 'Instagram', followers: '834K', engagement: '6.7%', tier: 'mega', reach: '480K', image: '/creators/ashutosh.webp', width: 542, height: 640, handle: '@ashutosh_dubey' },
+  { name: 'Pratham', niche: 'beauty', platform: 'Instagram', followers: '437K', engagement: '8.1%', tier: 'mid', reach: '280K', image: '/creators/pratham.webp', width: 596, height: 596, handle: '@pratham_official' },
+  { name: 'Shivi Chaudhary', niche: 'beauty', platform: 'Instagram', followers: '20K', engagement: '9.2%', tier: 'micro', reach: '14K', image: '/creators/shivi.webp', width: 387, height: 331, handle: '@shivi_chaudhary' },
+  { name: 'Surbhi Singh', niche: 'beauty', platform: 'Instagram', followers: '6K', engagement: '10.5%', tier: 'micro', reach: '4.2K', image: '/creators/surbhi.webp', width: 640, height: 626, handle: '@surbhi_singh' },
+  { name: 'Naina Juneja', niche: 'beauty', platform: 'Instagram', followers: '7K', engagement: '9.8%', tier: 'micro', reach: '4.5K', image: '/creators/naina.webp', width: 426, height: 409, handle: '@naina_juneja' },
+  { name: 'Dr. Priyadarsini Sinha', niche: 'beauty', platform: 'Instagram', followers: '26K', engagement: '8.4%', tier: 'micro', reach: '18K', image: '/creators/priya.webp', width: 625, height: 625, handle: '@dr_priyadarsini' },
+  { name: 'Bhoomi Sharma', niche: 'beauty', platform: 'Instagram', followers: '3M', engagement: '7.5%', tier: 'mega', reach: '1.8M', image: '/creators/bhoomi.webp', width: 640, height: 640, handle: '@bhoomi_sharma' },
+  { name: 'Alishaa rajput', niche: 'beauty', platform: 'Instagram', followers: '5M', engagement: '8.2%', tier: 'mega', reach: '3.1M', image: '/creators/alishaa.webp', width: 367, height: 367, handle: '@alishaa_rajput' },
+  { name: 'Mihir', niche: 'beauty', platform: 'Instagram', followers: '1M', engagement: '7.9%', tier: 'mega', reach: '680K', image: '/creators/mihir.webp', width: 420, height: 550, handle: '@mihir' },
 
-  { name: 'Techoob', niche: 'tech', platform: 'YouTube', followers: '2M', engagement: '5.8%', tier: 'mega', reach: '1.2M', image: '/creators/techoob.webp', handle: 'Techoob' },
-  { name: 'Dilip Sahani', niche: 'tech', platform: 'Instagram', followers: '326K', engagement: '7.3%', tier: 'mid', reach: '210K', image: '/creators/dilip.webp', handle: '@dilip_sahani' },
-  { name: 'Manjeet Yadav', niche: 'tech', platform: 'Instagram', followers: '562K', engagement: '8.4%', tier: 'mega', reach: '340K', image: '/creators/manjeet.webp', handle: '@manjeet_yadav' },
-  { name: 'Uraj kumar', niche: 'tech', platform: 'YouTube', followers: '27K', engagement: '8.1%', tier: 'micro', reach: '18K', image: '/creators/uraj.webp', handle: 'Uraj Tech' },
-  { name: 'Shubham kumar', niche: 'tech', platform: 'YouTube', followers: '23K', engagement: '9.2%', tier: 'micro', reach: '15K', image: '/creators/shubham.webp', handle: 'Shubham Tech' },
-  { name: 'Saaquib Neyazi', niche: 'tech', platform: 'Instagram', followers: '333K', engagement: '7.8%', tier: 'mid', reach: '210K', image: '/creators/saaquib.webp', handle: '@saaquib_neyazi' },
+  { name: 'Techoob', niche: 'tech', platform: 'YouTube', followers: '2M', engagement: '5.8%', tier: 'mega', reach: '1.2M', image: '/creators/techoob.webp', width: 466, height: 473, handle: 'Techoob' },
+  { name: 'Dilip Sahani', niche: 'tech', platform: 'Instagram', followers: '326K', engagement: '7.3%', tier: 'mid', reach: '210K', image: '/creators/dilip.webp', width: 479, height: 476, handle: '@dilip_sahani' },
+  { name: 'Manjeet Yadav', niche: 'tech', platform: 'Instagram', followers: '562K', engagement: '8.4%', tier: 'mega', reach: '340K', image: '/creators/manjeet.webp', width: 640, height: 621, handle: '@manjeet_yadav' },
+  { name: 'Uraj kumar', niche: 'tech', platform: 'YouTube', followers: '27K', engagement: '8.1%', tier: 'micro', reach: '18K', image: '/creators/uraj.webp', width: 472, height: 457, handle: 'Uraj Tech' },
+  { name: 'Shubham kumar', niche: 'tech', platform: 'YouTube', followers: '23K', engagement: '9.2%', tier: 'micro', reach: '15K', image: '/creators/shubham.webp', width: 471, height: 474, handle: 'Shubham Tech' },
+  { name: 'Saaquib Neyazi', niche: 'tech', platform: 'Instagram', followers: '333K', engagement: '7.8%', tier: 'mid', reach: '210K', image: '/creators/saaquib.webp', width: 640, height: 640, handle: '@saaquib_neyazi' },
 ];
 
 const rowNiches = [
@@ -151,14 +151,14 @@ const SkewedCreatorCard = ({ creator, isDrafted, onToggleDraft }) => {
             transformStyle: 'preserve-3d',
             rotateY: isDwell3D ? tiltY : 0,
           }}
-          className={`relative w-[225px] sm:w-[250px] h-[320px] sm:h-[355px] rounded-[22px] overflow-hidden bg-[#091337] border transition-shadow duration-500 ${
+          className={`relative w-[225px] sm:w-[250px] h-[320px] sm:h-[355px] rounded-[22px] overflow-hidden bg-[#240A03] border transition-shadow duration-500 ${
             isDwell3D
-              ? 'border-[#ffc201]/70 shadow-[0_38px_80px_rgba(9,19,55,0.45),0_0_42px_rgba(80,78,216,0.48)]'
+              ? 'border-[#FFB020]/85 shadow-[0_32px_70px_rgba(36,10,3,0.32),0_0_38px_rgba(255,106,0,0.40)]'
               : isHovered
-              ? 'border-[#504ed8]/60 shadow-[0_28px_60px_rgba(80,78,216,0.32)]'
+              ? 'border-[#FF6A00]/70 shadow-[0_24px_52px_rgba(217,43,4,0.26)]'
               : isDrafted
-              ? 'border-[#504ed8] ring-2 ring-[#504ed8]/60 shadow-[0_20px_50px_rgba(80,78,216,0.35)]'
-              : 'border-[rgba(9,19,55,0.12)] shadow-[0_22px_45px_rgba(9,19,55,0.18)]'
+              ? 'border-[#FF6A00] ring-2 ring-[#FF6A00]/60 shadow-[0_18px_42px_rgba(255,106,0,0.28)]'
+              : 'border-[#240A03]/15 shadow-[0_18px_40px_rgba(36,10,3,0.18)]'
           }`}
         >
           {/* Full-bleed Creator Portrait */}
@@ -166,6 +166,8 @@ const SkewedCreatorCard = ({ creator, isDrafted, onToggleDraft }) => {
             <img
               src={creator.image}
               alt={`${creator.name} — ${creator.niche} ${creator.platform} creator (${creator.followers} followers)`}
+              width={creator.width}
+              height={creator.height}
               loading="lazy"
               decoding="async"
               className={`absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 ${
@@ -173,8 +175,8 @@ const SkewedCreatorCard = ({ creator, isDrafted, onToggleDraft }) => {
               }`}
             />
           ) : (
-            <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#1b2554] to-[#091337]">
-              <span className="text-[36px] font-bold text-white tracking-widest uppercase">
+            <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#FFE4C2] to-[#FAD8AD]">
+              <span className="text-[36px] font-bold text-[#240A03] tracking-widest uppercase">
                 {getInitials(creator.name)}
               </span>
             </div>
@@ -185,7 +187,7 @@ const SkewedCreatorCard = ({ creator, isDrafted, onToggleDraft }) => {
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                'linear-gradient(to top, rgba(9,19,55,0.96) 0%, rgba(9,19,55,0.78) 38%, rgba(9,19,55,0.12) 65%, transparent 100%)',
+                'linear-gradient(to top, rgba(22,7,3,0.96) 0%, rgba(22,7,3,0.78) 38%, rgba(22,7,3,0.12) 65%, transparent 100%)',
             }}
           />
 
@@ -217,7 +219,7 @@ const SkewedCreatorCard = ({ creator, isDrafted, onToggleDraft }) => {
             style={{ transform: isDwell3D ? 'translateZ(26px)' : 'translateZ(0px)' }}
           >
             <div>
-              <h3 className={`text-[16px] font-bold leading-tight truncate transition-colors ${isHovered ? 'text-[#ffc201]' : 'text-white'}`}>
+              <h3 className={`text-[16px] font-bold leading-tight truncate transition-colors ${isHovered ? 'text-[#FFB020]' : 'text-white'}`}>
                 {creator.name}
               </h3>
               <p className="text-[11px] text-gray-300 truncate">{creator.handle}</p>
@@ -230,7 +232,7 @@ const SkewedCreatorCard = ({ creator, isDrafted, onToggleDraft }) => {
               </div>
               <div>
                 <span className="font-label text-[8px] text-gray-400 block tracking-wider uppercase">Engagement</span>
-                <span className="text-[14px] font-bold text-[#ff4d79]">{creator.engagement}</span>
+                <span className="text-[14px] font-bold text-[#FF7A00]">{creator.engagement}</span>
               </div>
             </div>
 
@@ -239,8 +241,8 @@ const SkewedCreatorCard = ({ creator, isDrafted, onToggleDraft }) => {
               onClick={() => onToggleDraft(creator)}
               className={`w-full py-2 rounded-xl text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-all border ${
                 isDrafted
-                  ? 'bg-[#504ed8] text-white border-[#504ed8] hover:bg-[#4341c2] shadow-[0_4px_12px_rgba(80,78,216,0.35)]'
-                  : 'bg-white/10 backdrop-blur-md text-white border-white/20 hover:bg-[#de0d40] hover:border-[#de0d40]'
+                  ? 'bg-[#FF6A00] text-white border-[#FF6A00] hover:bg-[#E84208] shadow-[0_4px_12px_rgba(255,106,0,0.35)]'
+                  : 'bg-white/10 backdrop-blur-md text-white border-white/20 hover:bg-[#D92B04] hover:border-[#D92B04]'
               }`}
             >
               {isDrafted ? (
@@ -267,6 +269,11 @@ const InfluencerMarquee = () => {
   const [activeTier, setActiveTier] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [draftedCreators, setDraftedCreators] = useState([]);
+  const [loopReady, setLoopReady] = useState(false);
+
+  useEffect(() => {
+    startTransition(() => setLoopReady(true));
+  }, []);
 
   const filteredCreators = useMemo(() => {
     return creatorsDb.filter((creator) => {
@@ -317,11 +324,15 @@ const InfluencerMarquee = () => {
   const marqueeDuration = Math.max(24, baseTrack.length * 3.5);
 
   return (
-    <section id="influencers" className="bg-[#080d22] py-16 lg:py-24 overflow-hidden text-white relative border-t border-white/10">
-      {/* Dynamic Colorful Aurora Glows */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_18%_25%,rgba(80,78,216,0.22),transparent_65%)] pointer-events-none" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_82%_75%,rgba(222,13,64,0.18),transparent_65%)] pointer-events-none" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_40%_at_50%_0%,rgba(255,194,1,0.10),transparent_55%)] pointer-events-none" />
+    <section
+      id="influencers"
+      style={{ background: 'linear-gradient(180deg, #FFF3E2 0%, #FFE4C2 55%, #FFF5E8 100%)' }}
+      className="py-16 lg:py-24 overflow-hidden text-[#240A03] relative border-t border-[#240A03]/10"
+    >
+      {/* Dynamic Colorful Fox Flame Aurora Glows */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_18%_25%,rgba(255,106,0,0.13),transparent_65%)] pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_82%_75%,rgba(217,43,4,0.11),transparent_65%)] pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_40%_at_50%_0%,rgba(255,176,32,0.10),transparent_55%)] pointer-events-none" />
 
       <div className="max-w-[1200px] mx-auto px-6 relative z-10">
         {/* Header */}
@@ -329,7 +340,7 @@ const InfluencerMarquee = () => {
           <motion.span
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
-            className="font-label text-[12px] text-[#ffc201] tracking-[0.18em] mb-3 block font-bold"
+            className="font-label text-[12px] text-[#D92B04] tracking-[0.18em] mb-3 block font-bold"
           >
             CREATOR NETWORK DIRECTORY
           </motion.span>
@@ -337,44 +348,47 @@ const InfluencerMarquee = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-[32px] sm:text-[42px] lg:text-[48px] font-semibold tracking-tight text-center text-white"
+            className="text-[32px] sm:text-[42px] lg:text-[48px] font-semibold tracking-tight text-center text-[#240A03]"
           >
-            30,000+{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ffc201] via-[#ff5f87] to-[#8b5cf6]">
+            1,000+{' '}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF6A00] via-[#E84208] to-[#B81D06]">
               Vetted Creators
             </span>{' '}
             at Your Fingertips
           </motion.h2>
-          <p className="text-[15px] text-gray-300 max-w-2xl mx-auto mt-3.5 font-body">
-            Search, filter, and draft your dream campaign squad. Add creators to your list and directly request a campaign proposal with them.
+          <p className="text-[15px] text-[#5A2C1B] max-w-2xl mx-auto mt-3.5 font-body">
+            Search micro-influencer, mid-tier, and mega creator talent across India — filter by niche, preview engagement, and draft your campaign squad.
           </p>
         </div>
 
-        {/* Frosted Dark Filter Toolbar Card */}
-        <div className="relative overflow-hidden bg-gradient-to-b from-[#161e45]/95 to-[#0b112c]/95 backdrop-blur-xl border border-white/[0.1] rounded-3xl p-5 sm:p-7 mb-2 shadow-[0_24px_60px_rgba(0,0,0,0.45)] space-y-5">
+        {/* Frosted Warm Filter Toolbar Card */}
+        <div className="relative overflow-hidden bg-gradient-to-b from-white/95 to-[#FFF7EC]/95 backdrop-blur-xl border border-[#240A03]/10 rounded-3xl p-5 sm:p-7 mb-2 shadow-[0_20px_50px_rgba(36,10,3,0.08)] space-y-5">
           <div
             aria-hidden="true"
-            className="absolute top-0 left-0 right-0 h-[1.5px] pointer-events-none"
-            style={{ background: 'linear-gradient(90deg, transparent 8%, #504ed8 35%, #de0d40 65%, transparent 92%)' }}
+            className="absolute top-0 left-0 right-0 h-[2px] pointer-events-none"
+            style={{ background: 'linear-gradient(90deg, transparent 8%, #FFB020 35%, #FF6A00 65%, transparent 92%)' }}
           />
 
           {/* Top Row: Search & Tier selector */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
             <div className="relative flex-1 max-w-md">
-              <span className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400">
+              <span className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#8B4D32]">
                 <FiSearch size={18} />
               </span>
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
+                aria-label="Search creator name or handle"
                 placeholder="Search creator name or handle..."
-                className="w-full bg-white/[0.06] border border-white/15 rounded-full pl-11 pr-5 py-3 text-[14px] text-white placeholder-gray-400 focus:border-[#ffc201]/70 focus:bg-white/[0.1] focus:outline-none transition-colors shadow-sm"
+                className="w-full bg-[#FFF5E8] border border-[#240A03]/15 rounded-full pl-11 pr-5 py-3 text-[14px] text-[#240A03] placeholder-[#8B4D32] focus:border-[#FF6A00] focus:bg-white focus:outline-none transition-colors shadow-sm"
               />
               {searchQuery && (
                 <button
+                  type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-white"
+                  aria-label="Clear search query"
+                  className="absolute inset-y-0 right-0 pr-4 flex items-center text-[#8B4D32] hover:text-[#240A03]"
                 >
                   <FiX size={16} />
                 </button>
@@ -382,15 +396,15 @@ const InfluencerMarquee = () => {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-label text-[10px] text-gray-400 font-bold mr-1 whitespace-nowrap tracking-wider">TIERS:</span>
+              <span className="font-label text-[10px] text-[#7A3E24] font-bold mr-1 whitespace-nowrap tracking-wider">TIERS:</span>
               {tiers.map((t) => (
                 <button
                   key={t.id}
                   onClick={() => setActiveTier(t.id)}
                   className={`px-3.5 py-2 rounded-full font-label text-[10px] font-semibold transition-all border whitespace-nowrap ${
                     activeTier === t.id
-                      ? 'bg-[#504ed8] text-white border-[#504ed8] shadow-[0_4px_15px_rgba(80,78,216,0.35)]'
-                      : 'bg-white/[0.05] text-gray-300 border-white/10 hover:bg-white/10 hover:text-white'
+                      ? 'bg-[#FF6A00] text-white border-[#FF6A00] shadow-[0_4px_15px_rgba(255,106,0,0.3)]'
+                      : 'bg-[#FFF5E8] text-[#5A2C1B] border-[#240A03]/12 hover:bg-white hover:text-[#240A03]'
                   }`}
                 >
                   {t.name}
@@ -399,7 +413,7 @@ const InfluencerMarquee = () => {
             </div>
           </div>
 
-          <div className="border-t border-white/10 pt-5 relative z-10">
+          <div className="border-t border-[#240A03]/10 pt-5 relative z-10">
             <div className="flex flex-wrap items-center justify-center gap-2.5">
               {categories.map((cat) => (
                 <button
@@ -407,8 +421,8 @@ const InfluencerMarquee = () => {
                   onClick={() => setActiveCategory(cat.id)}
                   className={`flex items-center gap-2 px-4 py-2.5 rounded-full font-label text-[10.5px] font-semibold border transition-all duration-300 ${
                     activeCategory === cat.id
-                      ? 'bg-gradient-to-r from-[#de0d40] to-[#504ed8] text-white border-transparent shadow-[0_4px_18px_rgba(222,13,64,0.35)]'
-                      : 'bg-white/[0.05] text-gray-300 border-white/10 hover:bg-white/10 hover:text-white'
+                      ? 'bg-gradient-to-r from-[#FF6A00] to-[#B81D06] text-white border-transparent shadow-[0_4px_16px_rgba(217,43,4,0.28)]'
+                      : 'bg-[#FFF5E8] text-[#5A2C1B] border-[#240A03]/12 hover:bg-white hover:text-[#240A03]'
                   }`}
                 >
                   <span>{cat.emoji}</span>
@@ -425,8 +439,8 @@ const InfluencerMarquee = () => {
         {filteredCreators.length === 0 ? (
           <div className="w-full flex flex-col items-center justify-center py-20 text-center px-6">
             <span className="text-[40px] mb-4">🔍</span>
-            <h3 className="text-[18px] font-semibold text-white">No creators found</h3>
-            <p className="text-[14px] text-gray-400 mt-1">Try resetting your filters or adjusting your search term.</p>
+            <h3 className="text-[18px] font-semibold text-[#240A03]">No creators found</h3>
+            <p className="text-[14px] text-[#5A2C1B] mt-1">Try resetting your filters or adjusting your search term.</p>
           </div>
         ) : shouldMarquee ? (
           <div
@@ -443,7 +457,7 @@ const InfluencerMarquee = () => {
                 animationDuration: `${marqueeDuration}s`,
               }}
             >
-              {[...baseTrack, ...baseTrack].map((creator, idx) => (
+              {(loopReady ? [...baseTrack, ...baseTrack] : filteredCreators).map((creator, idx) => (
                 <SkewedCreatorCard
                   key={`${creator.name}-${idx}`}
                   creator={creator}
@@ -468,17 +482,17 @@ const InfluencerMarquee = () => {
       </div>
 
       {/* Infinite scrolling niche marquee at bottom */}
-      <div className="border-t border-b border-white/10 py-5 overflow-hidden bg-[#0c1436]/80 mt-6">
+      <div className="border-t border-b border-[#240A03]/10 py-5 overflow-hidden bg-white/55 backdrop-blur-sm mt-6">
         <div className="flex gap-4 animate-marquee whitespace-nowrap" style={{ width: 'max-content' }}>
           {[...rowNiches, ...rowNiches].map((item, i) => (
             <div
               key={i}
-              className="flex-shrink-0 bg-white/[0.05] border border-white/10 rounded-full px-6 py-3 min-w-[170px] flex items-center gap-3 shadow-sm hover:border-[#ffc201]/40 transition-colors"
+              className="flex-shrink-0 bg-white border border-[#240A03]/10 rounded-full px-6 py-3 min-w-[170px] flex items-center gap-3 shadow-sm hover:border-[#FF6A00]/50 transition-colors"
             >
               <span className="text-[20px]">{item.emoji}</span>
               <div>
-                <p className="text-[13px] font-bold text-white leading-none">{item.name}</p>
-                <p className="font-label text-[9px] text-gray-400 mt-0.5">{item.count}</p>
+                <p className="text-[13px] font-bold text-[#240A03] leading-none">{item.name}</p>
+                <p className="font-label text-[9px] text-[#7A3E24] mt-0.5">{item.count}</p>
               </div>
             </div>
           ))}
@@ -493,15 +507,15 @@ const InfluencerMarquee = () => {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 100, opacity: 0 }}
             transition={{ type: 'spring', damping: 20, stiffness: 150 }}
-            className="fixed bottom-8 left-1/2 transform -translate-x-1/2 z-50 w-[90%] max-w-[550px] bg-[#091337] text-white rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.3)] border border-white/10 px-5 py-4 flex items-center justify-between"
+            className="fixed bottom-8 left-1/2 transform -translate-x-1/2 z-50 w-[90%] max-w-[550px] bg-white/95 backdrop-blur-xl text-[#240A03] rounded-2xl shadow-[0_20px_50px_rgba(36,10,3,0.18)] border border-[#FF6A00]/30 px-5 py-4 flex items-center justify-between"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#de0d40] to-[#ffc201] flex items-center justify-center text-white">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#B81D06] to-[#FF6A00] flex items-center justify-center text-white">
                 <FiBriefcase size={18} />
               </div>
               <div>
-                <p className="text-[14px] font-bold tracking-tight">Campaign Squad Drafted</p>
-                <p className="text-[11px] text-gray-400 font-medium">
+                <p className="text-[14px] font-bold tracking-tight text-[#240A03]">Campaign Squad Drafted</p>
+                <p className="text-[11px] text-[#5A2C1B] font-medium">
                   {draftedCreators.length} creator{draftedCreators.length > 1 ? 's' : ''} ready for proposal
                 </p>
               </div>
@@ -509,15 +523,17 @@ const InfluencerMarquee = () => {
 
             <div className="flex items-center gap-2">
               <button
+                type="button"
                 onClick={() => setDraftedCreators([])}
-                className="p-2 text-gray-400 hover:text-white transition-colors"
+                aria-label="Clear selected creators"
+                className="p-2 text-[#7A3E24] hover:text-[#240A03] transition-colors"
                 title="Clear selected creators"
               >
                 <FiX size={16} />
               </button>
               <button
                 onClick={handleRequestProposal}
-                className="bg-gradient-to-r from-[#de0d40] to-[#ff2a5f] hover:shadow-[0_4px_15px_rgba(222,13,64,0.3)] text-white font-label text-[10px] font-bold tracking-widest uppercase px-4 py-2.5 rounded-lg flex items-center gap-1.5 transition-all"
+                className="bg-gradient-to-r from-[#FF6A00] to-[#D92B04] hover:shadow-[0_4px_15px_rgba(217,43,4,0.35)] text-white font-label text-[10px] font-bold tracking-widest uppercase px-4 py-2.5 rounded-lg flex items-center gap-1.5 transition-all"
               >
                 <span>Get Proposal</span>
                 <FiArrowRight size={12} />

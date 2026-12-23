@@ -1,114 +1,191 @@
 [
   {
+    "name": "Bon-Fiction",
+    "color": "#9a4f33",
+    "logoSrc": "/brands/bon-fiction.webp",
+    "width": 623,
+    "height": 252,
+    "cardBg": "bg-[#6f3521]",
+    "imgClass": "w-full h-full object-cover object-center scale-[1.03]"
+  },
+  {
+    "name": "Ultraviolette Automotive",
+    "color": "#38bdf8",
+    "logoSrc": "/brands/ultraviolette.webp",
+    "width": 447,
+    "height": 210,
+    "cardBg": "bg-gradient-to-br from-[#14171c] via-[#090b0e] to-[#0e1726]",
+    "imgClass": "w-full h-full object-contain p-3 scale-[1.05]"
+  },
+  {
+    "name": "Rojgar With Ankit",
+    "color": "#dc2626",
+    "logoSrc": "/brands/rojgar-ankit.webp",
+    "width": 395,
+    "height": 396,
+    "cardBg": "bg-gradient-to-br from-[#ffffff] via-[#fff5f5] to-[#fee2e2]",
+    "imgClass": "w-full h-full object-contain p-2 scale-[1.05] mix-blend-multiply"
+  },
+  {
+    "name": "Brands of Tomorrow",
+    "color": "#0ea5e9",
+    "logoSrc": "/brands/brands-of-tomorrow.webp",
+    "width": 651,
+    "height": 375,
+    "cardBg": "bg-gradient-to-br from-[#ffffff] via-[#f0f9ff] to-[#e0f2fe]",
+    "imgClass": "w-full h-full object-contain p-3 scale-[1.06] mix-blend-multiply"
+  },
+  {
+    "name": "Rahul Malodia",
+    "color": "#eab308",
+    "logoSrc": "/brands/rahul-malodia.webp",
+    "width": 1024,
+    "height": 230,
+    "cardBg": "bg-gradient-to-br from-[#0e101c] via-[#090b14] to-[#1a1508]",
+    "imgClass": "w-full h-full object-contain p-2.5 scale-[1.04]"
+  },
+  {
+    "name": "Ghar Soaps",
+    "color": "#c2a882",
+    "logoSrc": "/brands/ghar-soaps.webp",
+    "width": 315,
+    "height": 302,
+    "cardBg": "bg-[#f0e3cf]",
+    "imgClass": "w-full h-full object-contain p-1.5 scale-[1.08] mix-blend-multiply"
+  },
+  {
     "name": "Flipkart",
     "color": "#FFE500",
-    "logoSrc": "/brands/flipkart.png",
+    "logoSrc": "/brands/flipkart.webp",
+    "width": 447,
+    "height": 447,
     "cardBg": "bg-gradient-to-br from-[#ffe500] via-[#ffd000] to-[#f59e0b]",
     "imgClass": "w-full h-full object-contain p-3 scale-[1.08]"
   },
   {
     "name": "Plum",
     "color": "#a855f7",
-    "logoSrc": "/brands/plum.png",
+    "logoSrc": "/brands/plum.webp",
+    "width": 500,
+    "height": 500,
     "cardBg": "bg-gradient-to-br from-[#f3e8ff] via-[#e9d5ff] to-[#d8b4fe]",
     "imgClass": "w-full h-full object-contain p-3 scale-[1.08] mix-blend-multiply"
   },
   {
     "name": "Santoor",
     "color": "#fb923c",
-    "logoSrc": "/brands/santoor.png",
+    "logoSrc": "/brands/santoor.webp",
+    "width": 400,
+    "height": 400,
     "cardBg": "bg-gradient-to-br from-[#ff9800] to-[#ea580c]",
     "imgClass": "w-full h-full object-cover object-center scale-[1.04]"
   },
   {
     "name": "Tira",
     "color": "#ef4444",
-    "logoSrc": "/brands/tira.png",
+    "logoSrc": "/brands/tira.webp",
+    "width": 300,
+    "height": 300,
     "cardBg": "bg-gradient-to-br from-[#18080c] via-[#0a0a0a] to-[#2b0912]",
     "imgClass": "w-full h-full object-contain p-4 scale-[1.08]"
   },
   {
     "name": "Kapiva",
     "color": "#4ade80",
-    "logoSrc": "/brands/kapiva.png",
+    "logoSrc": "/brands/kapiva.webp",
+    "width": 738,
+    "height": 246,
     "cardBg": "bg-[#0d2212]",
     "imgClass": "w-full h-full object-cover object-center"
   },
   {
     "name": "Dot & Key",
     "color": "#ec4899",
-    "logoSrc": "/brands/dot-and-key.jpg",
+    "logoSrc": "/brands/dot-and-key.webp",
+    "width": 399,
+    "height": 501,
     "cardBg": "bg-gradient-to-br from-[#fbcfe8] via-[#f9a8d4] to-[#fda4af]",
     "imgClass": "w-full h-full object-contain p-1.5 scale-[1.06]"
   },
   {
     "name": "Kurkure",
     "color": "#f97316",
-    "logoSrc": "/brands/kurkure.jpg",
+    "logoSrc": "/brands/kurkure.webp",
+    "width": 580,
+    "height": 344,
     "cardBg": "bg-gradient-to-br from-[#fff7ed] via-[#ffedd5] to-[#bae6fd]",
     "imgClass": "w-full h-full object-contain p-2 scale-[1.08] mix-blend-multiply"
   },
   {
     "name": "Google Gemini",
     "color": "#38bdf8",
-    "logoSrc": "/brands/gemini.png",
+    "logoSrc": "/brands/gemini.webp",
+    "width": 515,
+    "height": 388,
     "cardBg": "bg-gradient-to-br from-[#dbeafe] via-[#ede9fe] to-[#fef3c7]",
     "imgClass": "w-full h-full object-contain p-2 scale-[1.12] mix-blend-multiply"
   },
   {
     "name": "Joy",
     "color": "#22c55e",
-    "logoSrc": "/brands/joy.png",
+    "logoSrc": "/brands/joy.webp",
+    "width": 447,
+    "height": 447,
     "cardBg": "bg-gradient-to-br from-[#dcfce7] via-[#d1fae5] to-[#a7f3d0]",
     "imgClass": "w-full h-full object-contain p-2 scale-[1.12] mix-blend-multiply"
   },
   {
     "name": "Maggi",
     "color": "#facc15",
-    "logoSrc": "/brands/maggi.png",
+    "logoSrc": "/brands/maggi.webp",
+    "width": 563,
+    "height": 355,
     "cardBg": "bg-gradient-to-br from-[#fef08a] via-[#fde047] to-[#fca5a5]",
     "imgClass": "w-full h-full object-contain p-2 scale-[1.1] mix-blend-multiply"
   },
   {
     "name": "India Gate",
     "color": "#f59e0b",
-    "logoSrc": "/brands/india-gate.png",
+    "logoSrc": "/brands/india-gate.webp",
+    "width": 352,
+    "height": 352,
     "cardBg": "bg-gradient-to-br from-[#fef3c7] via-[#fde68a] to-[#fed7aa]",
     "imgClass": "w-full h-full object-contain p-2 scale-[1.08] mix-blend-multiply"
   },
   {
     "name": "Paytm",
     "color": "#00BAF2",
-    "logoSrc": "/brands/paytm.png",
+    "logoSrc": "/brands/paytm.webp",
+    "width": 204,
+    "height": 192,
     "cardBg": "bg-gradient-to-b from-[#00baf2] from-50% to-[#002970] to-50%",
     "imgClass": "w-full h-full object-contain scale-[1.05]"
   },
   {
     "name": "Foxtale",
     "color": "#fb923c",
-    "logoSrc": "/brands/foxtale.jpg",
+    "logoSrc": "/brands/foxtale.webp",
+    "width": 500,
+    "height": 500,
     "cardBg": "bg-gradient-to-br from-[#ffedd5] via-[#fed7aa] to-[#fecaca]",
     "imgClass": "w-full h-full object-contain p-1.5 scale-[1.1] mix-blend-multiply"
   },
   {
     "name": "Swiss Beauty",
     "color": "#e11d48",
-    "logoSrc": "/brands/swiss-beauty.jpg",
+    "logoSrc": "/brands/swiss-beauty.webp",
+    "width": 738,
+    "height": 414,
     "cardBg": "bg-[#4a061b]",
     "imgClass": "w-full h-full object-cover object-center scale-[1.03]"
   },
   {
     "name": "Pilgrim",
     "color": "#34d399",
-    "logoSrc": "/brands/pilgrim.png",
+    "logoSrc": "/brands/pilgrim.webp",
+    "width": 554,
+    "height": 554,
     "cardBg": "bg-gradient-to-br from-[#d1fae5] via-[#ccfbf1] to-[#e0f2fe]",
     "imgClass": "w-full h-full object-contain p-2 scale-[1.1] mix-blend-multiply"
-  },
-  {
-    "name": "Bambu Lab 3D Printer",
-    "color": "#22c55e",
-    "logoSrc": "/brands/bambu-lab.png",
-    "cardBg": "bg-[#d4d4d4]",
-    "imgClass": "w-full h-full object-cover object-center scale-[1.04]"
   }
 ]

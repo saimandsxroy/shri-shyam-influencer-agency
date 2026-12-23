@@ -1,25 +1,25 @@
 import { motion } from 'framer-motion';
 
 /**
- * Multi-layered dynamic aurora backdrop used by dark 3D stage sections.
+ * Multi-layered dynamic warm flame & peach aurora backdrop used by 3D stage sections.
  */
 export const AuroraBackdrop = ({
   accentColor,
   primaryPos = '20% 25%',
-  primaryAlpha = 0.24,
+  primaryAlpha = 0.14,
   primaryStop = '70%',
   secondaryPos = '80% 75%',
-  secondaryAlpha = 0.2,
+  secondaryAlpha = 0.11,
   secondaryStop = '70%',
   centerPos = '50% 55%',
-  centerAlpha = '24',
+  centerAlpha = '16',
   centerStop = '70%',
 }) => (
   <div
     aria-hidden="true"
     className="absolute inset-0 pointer-events-none transition-all duration-700"
     style={{
-      background: `radial-gradient(ellipse 60% 50% at ${primaryPos}, rgba(80, 78, 216, ${primaryAlpha}), transparent ${primaryStop}), radial-gradient(ellipse 55% 45% at ${secondaryPos}, rgba(222, 13, 64, ${secondaryAlpha}), transparent ${secondaryStop}), radial-gradient(ellipse 50% 45% at ${centerPos}, ${accentColor}${centerAlpha}, transparent ${centerStop})`,
+      background: `radial-gradient(ellipse 60% 50% at ${primaryPos}, rgba(255, 106, 0, ${primaryAlpha}), transparent ${primaryStop}), radial-gradient(ellipse 55% 45% at ${secondaryPos}, rgba(217, 43, 4, ${secondaryAlpha}), transparent ${secondaryStop}), radial-gradient(ellipse 50% 45% at ${centerPos}, ${accentColor}${centerAlpha}, transparent ${centerStop})`,
     }}
   />
 );
@@ -29,13 +29,13 @@ export const AuroraBackdrop = ({
  */
 export const SectionHeader = ({
   eyebrow,
-  eyebrowClassName = 'font-label text-[12px] text-[#ffc201] tracking-[0.18em] mb-4 block font-bold',
+  eyebrowClassName = 'font-label text-[12px] text-[#D92B04] tracking-[0.18em] mb-4 block font-bold',
   title,
-  titleClassName = 'text-[36px] sm:text-[44px] lg:text-[50px] font-semibold tracking-tight leading-[1.1] text-white',
+  titleClassName = 'text-[36px] sm:text-[44px] lg:text-[50px] font-semibold tracking-tight leading-[1.1] text-[#240A03]',
   titleY = 20,
   titleDuration,
   subtitle,
-  subtitleClassName = 'text-[16px] text-gray-300',
+  subtitleClassName = 'text-[16px] text-[#5A2C1B]',
   wrapperClassName = 'text-center mb-12 lg:mb-16',
 }) => (
   <div className={wrapperClassName}>
@@ -125,8 +125,8 @@ export const Stage3DCardWrapper = ({
     }}
   >
     <div
-      className={`relative bg-gradient-to-b from-[#161e45]/95 to-[#0b112c]/95 backdrop-blur-xl border overflow-hidden ${cardClassName} ${
-        isActive ? 'border-white/25' : 'border-white/10'
+      className={`relative bg-gradient-to-b from-white/95 to-[#FFF6EA]/95 backdrop-blur-xl border overflow-hidden ${cardClassName} ${
+        isActive ? 'border-[#FF6A00]/55' : 'border-[#240A03]/10'
       }`}
       style={{
         boxShadow: isActive ? activeBoxShadow : inactiveBoxShadow,

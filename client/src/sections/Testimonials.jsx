@@ -16,7 +16,7 @@ const TestimonialCardBody = ({ testimonial }) => (
     {/* Decorative Quote Mark */}
     <span
       aria-hidden="true"
-      className="absolute top-4 right-6 font-serif text-[72px] leading-none text-white/[0.06] pointer-events-none select-none"
+      className="absolute top-4 right-6 font-serif text-[72px] leading-none text-[#FF6A00]/15 pointer-events-none select-none"
     >
       &ldquo;
     </span>
@@ -24,32 +24,35 @@ const TestimonialCardBody = ({ testimonial }) => (
     {/* Stars */}
     <div className="relative z-10 flex gap-1 mb-4" aria-label={`${testimonial.rating} out of 5 stars`}>
       {Array.from({ length: testimonial.rating }).map((_, i) => (
-        <span key={i} className="text-[#ffc201] text-[17px] drop-shadow-[0_0_8px_rgba(255,194,1,0.5)]">
+        <span key={i} className="text-[#FF6A00] text-[17px] drop-shadow-[0_0_6px_rgba(255,106,0,0.3)]">
           ★
         </span>
       ))}
     </div>
 
     {/* Quote */}
-    <p className="relative z-10 text-[15px] sm:text-[16px] italic text-gray-200 leading-[1.75] mb-6">
+    <p className="relative z-10 text-[15px] sm:text-[16px] italic text-[#240A03] leading-[1.75] mb-6">
       &ldquo;{testimonial.quote}&rdquo;
     </p>
 
     {/* Divider */}
-    <div className="relative z-10 w-full h-px bg-white/10 mb-4" />
+    <div className="relative z-10 w-full h-px bg-[#240A03]/10 mb-4" />
 
     {/* Author */}
     <div className="relative z-10 flex items-center gap-3.5">
       <div
         className={`w-11 h-11 rounded-full bg-gradient-to-br ${testimonial.avatarBg} flex items-center justify-center shadow-lg flex-shrink-0`}
+        style={{
+          backgroundImage: `linear-gradient(135deg, ${testimonial.accent || '#FF6A00'}, #B81D06)`,
+        }}
       >
-        <span className="text-[13px] font-bold text-white">
+        <span className="text-[13px] font-bold text-white drop-shadow-sm">
           {getInitials(testimonial.name)}
         </span>
       </div>
       <div>
-        <p className="text-[15px] font-bold text-white leading-tight">{testimonial.name}</p>
-        <p className="font-label text-[10px] text-gray-400 tracking-wider mt-0.5">{testimonial.role}</p>
+        <p className="text-[15px] font-bold text-[#240A03] leading-tight">{testimonial.name}</p>
+        <p className="font-label text-[10px] text-[#7A3E24] tracking-wider mt-0.5">{testimonial.role}</p>
       </div>
     </div>
   </>
@@ -90,25 +93,27 @@ const Testimonials = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-[#080d22] py-20 lg:py-28 text-white overflow-hidden select-none border-t border-white/10"
+      style={{ background: 'linear-gradient(180deg, #FFF5E8 0%, #FFE4C2 55%, #FFF3E2 100%)' }}
+      className="relative py-20 lg:py-28 text-[#240A03] overflow-hidden select-none border-t border-[#240A03]/10"
     >
       <AuroraBackdrop
         accentColor={activeTestimonial.accent}
         primaryPos="20% 25%"
-        primaryAlpha={0.24}
+        primaryAlpha={0.14}
         secondaryPos="80% 75%"
-        secondaryAlpha={0.2}
+        secondaryAlpha={0.11}
       />
 
       <div className="max-w-[1280px] mx-auto px-6 relative z-10">
         <SectionHeader
           eyebrow="CLIENT LOVE"
+          eyebrowClassName="font-label text-[12px] text-[#D92B04] tracking-[0.18em] mb-4 block font-bold"
           titleDuration={0.6}
           title={
             <>
               Trusted by India&apos;s Fastest
               <br className="hidden sm:block" />{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ffc201] via-[#ff5f87] to-[#8b5cf6]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF6A00] via-[#E84208] to-[#B81D06]">
                 Growing Brands
               </span>
             </>
@@ -119,7 +124,7 @@ const Testimonials = () => {
         <div className="relative w-full h-[350px] sm:h-[370px] lg:h-[390px]">
           <div
             aria-hidden="true"
-            className="absolute left-1/2 bottom-4 -translate-x-1/2 w-[300px] sm:w-[760px] h-24 rounded-full blur-3xl pointer-events-none opacity-45"
+            className="absolute left-1/2 bottom-4 -translate-x-1/2 w-[300px] sm:w-[760px] h-24 rounded-full blur-3xl pointer-events-none opacity-25"
             style={{ background: `radial-gradient(circle, ${activeTestimonial.accent}, transparent 70%)` }}
           />
 
@@ -156,10 +161,10 @@ const Testimonials = () => {
                   opacity={opacity}
                   isActive={idx === frontIdx || hoveredIdx === idx}
                   cardClassName="w-[290px] sm:w-[360px] lg:w-[400px] rounded-3xl p-6 sm:p-8 transition-colors duration-300"
-                  activeBoxShadow={`0 30px 70px rgba(0, 0, 0, 0.6), 0 0 38px ${t.accent}38`}
-                  inactiveBoxShadow="0 18px 40px rgba(0, 0, 0, 0.45)"
+                  activeBoxShadow={`0 24px 55px rgba(36, 10, 3, 0.14), 0 0 32px ${t.accent}24`}
+                  inactiveBoxShadow="0 14px 36px rgba(36, 10, 3, 0.08)"
                   barBackground={`linear-gradient(90deg, transparent 6%, ${t.accent} 50%, transparent 94%)`}
-                  glowColor={`${t.accent}28`}
+                  glowColor={`${t.accent}1f`}
                   glowHeightClass="h-24"
                   glowOpacityClass="opacity-75"
                 >
@@ -179,7 +184,7 @@ const Testimonials = () => {
               onClick={() => focusCard(idx)}
               aria-label={`Focus testimonial from ${t.name}`}
               className={`h-2 rounded-full transition-all duration-300 ${
-                idx === frontIdx ? 'w-7 bg-[#ffc201]' : 'w-2 bg-white/25 hover:bg-white/50'
+                idx === frontIdx ? 'w-7 bg-[#D92B04]' : 'w-2 bg-[#240A03]/20 hover:bg-[#240A03]/45'
               }`}
             />
           ))}

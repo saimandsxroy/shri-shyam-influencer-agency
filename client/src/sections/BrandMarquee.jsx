@@ -38,12 +38,12 @@ const SpiralBrandCard = ({ brand, index, activeIndex, isMobile }) => {
       }}
     >
       <div
-        className={`relative w-[245px] sm:w-[325px] lg:w-[375px] h-[142px] sm:h-[186px] lg:h-[212px] rounded-2xl border border-white/25 flex flex-col items-center justify-center overflow-hidden ${
+        className={`relative w-[245px] sm:w-[325px] lg:w-[375px] h-[142px] sm:h-[186px] lg:h-[212px] rounded-2xl border border-[#240A03]/12 flex flex-col items-center justify-center overflow-hidden ${
           brand.cardBg || 'bg-white'
         }`}
         style={{
           backfaceVisibility: 'visible',
-          boxShadow: `0 24px 60px rgba(0, 0, 0, 0.5), 0 0 36px ${brand.color}40`,
+          boxShadow: `0 20px 50px rgba(36, 10, 3, 0.14), 0 0 30px ${brand.color}28`,
         }}
       >
         <TopLuminousAccent
@@ -63,6 +63,8 @@ const SpiralBrandCard = ({ brand, index, activeIndex, isMobile }) => {
         <img
           src={brand.logoSrc}
           alt={`${brand.name} logo`}
+          width={brand.width}
+          height={brand.height}
           loading="lazy"
           decoding="async"
           className={`relative z-10 ${brand.imgClass || 'w-full h-full object-contain p-2'}`}
@@ -100,30 +102,31 @@ const BrandMarquee = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-[#080d22] text-white border-t border-b border-white/10 h-[260vh] sm:h-[290vh]"
+      style={{ background: 'linear-gradient(180deg, #FFF5E8 0%, #FFE6C7 55%, #FFF3E2 100%)' }}
+      className="relative text-[#240A03] border-t border-b border-[#240A03]/10 h-[310vh] sm:h-[340vh]"
     >
       {/* Sticky Full-Screen Colorful 3D Spiral Stage */}
       <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between pb-6 sm:pb-10">
         <AuroraBackdrop
           accentColor={activeBrand.color}
           primaryPos="18% 35%"
-          primaryAlpha={0.28}
+          primaryAlpha={0.14}
           secondaryPos="82% 65%"
-          secondaryAlpha={0.22}
+          secondaryAlpha={0.11}
         />
 
         {/* Section Header with Top Backdrop Mask so ascending cards never collide with text */}
-        <div className="relative z-50 w-full bg-gradient-to-b from-[#080d22] via-[#080d22]/90 to-transparent pt-20 sm:pt-24 pb-8 px-6 text-center">
+        <div className="relative z-50 w-full bg-gradient-to-b from-[#FFF5E8] via-[#FFF5E8]/90 to-transparent pt-20 sm:pt-24 pb-8 px-6 text-center">
           <SectionHeader
             wrapperClassName="max-w-[1200px] mx-auto"
             eyebrow="BRAND COLLABORATIONS"
-            eyebrowClassName="font-label text-[11px] text-[#ffc201] tracking-[0.22em] font-bold mb-2 block"
+            eyebrowClassName="font-label text-[11px] text-[#D92B04] tracking-[0.22em] font-bold mb-2 block"
             titleY={15}
-            titleClassName="text-[24px] sm:text-[32px] lg:text-[38px] font-bold text-white tracking-tight"
+            titleClassName="text-[24px] sm:text-[32px] lg:text-[38px] font-bold text-[#240A03] tracking-tight"
             title={
               <>
                 Trusted by India&apos;s{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ffc201] via-[#ff5f87] to-[#8b5cf6]">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF6A00] via-[#E84208] to-[#B81D06]">
                   Top Brands
                 </span>{' '}
                 for Strategic Campaigns
@@ -156,18 +159,18 @@ const BrandMarquee = () => {
 
         {/* Compact Progress Indicator at Bottom */}
         <div className="relative z-50 flex flex-col items-center gap-2 pt-2">
-          <div className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/15 shadow-lg">
+          <div className="flex flex-wrap justify-center items-center gap-1.5 max-w-[90vw] px-4 py-2 rounded-full bg-white/85 backdrop-blur-md border border-[#240A03]/12 shadow-md">
             {allBrands.map((brand, idx) => (
               <span
                 key={brand.name}
                 title={brand.name}
                 className={`h-1.5 rounded-full transition-all duration-300 ${
-                  idx === currentIdx ? 'w-6 bg-[#ffc201]' : 'w-1.5 bg-white/30'
+                  idx === currentIdx ? 'w-6 bg-[#D92B04]' : 'w-1.5 bg-[#240A03]/20'
                 }`}
               />
             ))}
           </div>
-          <span className="font-label text-[9px] text-gray-300 tracking-[0.18em]">
+          <span className="font-label text-[9px] text-[#5A2C1B] font-semibold tracking-[0.18em]">
             {activeBrand.name.toUpperCase()} · SCROLL TO EXPLORE {allBrands.length} PARTNER BRANDS ({currentIdx + 1}/{allBrands.length})
           </span>
         </div>

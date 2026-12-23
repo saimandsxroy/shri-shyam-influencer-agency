@@ -9,54 +9,54 @@ const features = [
     icon: FiCpu,
     title: 'AI-Driven Platform & Dashboard',
     desc: 'Real-time campaign performance analytics, predictive engagement scoring, and automated creator matchmaking tools.',
-    accent: 'from-[#504ed8] to-[#6d6af0]',
-    topLine: 'linear-gradient(90deg, transparent 8%, #a855f7 50%, transparent 92%)',
-    topGlow: 'rgba(168, 85, 247, 0.28)',
-    waveColor: '#8b5cf6',
+    accent: 'from-[#FF6A00] to-[#FFB020]',
+    topLine: 'linear-gradient(90deg, transparent 8%, #FFB020 50%, transparent 92%)',
+    topGlow: 'rgba(255, 176, 32, 0.28)',
+    waveColor: '#FFB020',
   },
   {
     icon: FiTrendingUp,
     title: 'Verified Sales & ROAS Focus',
     desc: 'We look beyond vanity metrics. Our strategies focus on authentic brand integrations that drive actual sales lift and conversions.',
-    accent: 'from-[#de0d40] to-[#ff2a5f]',
-    topLine: 'linear-gradient(90deg, transparent 8%, #38bdf8 50%, transparent 92%)',
-    topGlow: 'rgba(56, 189, 248, 0.25)',
-    waveColor: '#38bdf8',
+    accent: 'from-[#D92B04] to-[#FF6A00]',
+    topLine: 'linear-gradient(90deg, transparent 8%, #FF6A00 50%, transparent 92%)',
+    topGlow: 'rgba(255, 106, 0, 0.26)',
+    waveColor: '#FF6A00',
   },
   {
     icon: FiUsers,
     title: 'Vetted Demographic Matchmaking',
     desc: 'Smart matchmaking based on audience demographics, age, location, and interests to reach the exact buyer profile.',
-    accent: 'from-[#ffc201] to-[#ffd447]',
-    topLine: 'linear-gradient(90deg, transparent 8%, #ffc201 50%, transparent 92%)',
-    topGlow: 'rgba(255, 194, 1, 0.24)',
-    waveColor: '#ffc201',
+    accent: 'from-[#FFB020] to-[#E84208]',
+    topLine: 'linear-gradient(90deg, transparent 8%, #FFB020 50%, transparent 92%)',
+    topGlow: 'rgba(255, 176, 32, 0.24)',
+    waveColor: '#FFB020',
   },
   {
     icon: FiAward,
     title: '8+ Years Campaign Experience',
     desc: 'Dedicated team of brand managers and execution experts who have structured thousands of high-converting campaigns.',
-    accent: 'from-[#504ed8] to-[#de0d40]',
-    topLine: 'linear-gradient(90deg, transparent 8%, #de0d40 50%, transparent 92%)',
-    topGlow: 'rgba(222, 13, 64, 0.25)',
-    waveColor: '#de0d40',
+    accent: 'from-[#B81D06] to-[#FF6A00]',
+    topLine: 'linear-gradient(90deg, transparent 8%, #D92B04 50%, transparent 92%)',
+    topGlow: 'rgba(217, 43, 4, 0.26)',
+    waveColor: '#D92B04',
   },
   {
     icon: FiShield,
     title: 'Transparent Reporting & Vetting',
     desc: 'Zero fake followers. Fully audited influencer profiles, contract guarantees, and clear pricing models.',
-    accent: 'from-[#ffc201] to-[#ff2a5f]',
-    topLine: 'linear-gradient(90deg, transparent 8%, #a855f7 50%, transparent 92%)',
-    topGlow: 'rgba(168, 85, 247, 0.28)',
-    waveColor: '#a855f7',
+    accent: 'from-[#FFB020] to-[#D92B04]',
+    topLine: 'linear-gradient(90deg, transparent 8%, #FB923C 50%, transparent 92%)',
+    topGlow: 'rgba(251, 146, 60, 0.28)',
+    waveColor: '#FB923C',
   },
   {
     icon: FiSmile,
     title: 'Enduring Partnerships',
     desc: 'Dedicated support managers and full-service campaign support from brief writing to final creator output.',
-    accent: 'from-[#6d6af0] to-[#ffd447]',
+    accent: 'from-[#FF6A00] to-[#FFB020]',
     topLine: 'linear-gradient(90deg, transparent 8%, #10b981 50%, transparent 92%)',
-    topGlow: 'rgba(16, 185, 129, 0.24)',
+    topGlow: 'rgba(16, 185, 129, 0.22)',
     waveColor: '#10b981',
   },
 ];
@@ -84,13 +84,14 @@ const WhyChooseUs = () => {
     <section
       id="about"
       ref={sectionRef}
-      className="bg-[#091337] text-white py-20 lg:py-28 relative overflow-hidden"
+      style={{ background: 'linear-gradient(180deg, #FFF5E8 0%, #FFE4C2 55%, #FFF3E2 100%)' }}
+      className="text-[#240A03] py-20 lg:py-28 relative overflow-hidden"
     >
       <span id="why-us" className="sr-only" aria-hidden="true" />
 
       {/* Background Ambient Glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(80,78,216,0.20),transparent_60%)] pointer-events-none" />
-      <div className="absolute top-[30%] left-[-10%] w-96 h-96 bg-[#de0d40]/10 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(255,106,0,0.14),transparent_60%)] pointer-events-none" />
+      <div className="absolute top-[30%] left-[-10%] w-96 h-96 bg-[#D92B04]/10 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="max-w-[1200px] mx-auto px-6 relative z-10">
         {/* Header */}
@@ -99,7 +100,7 @@ const WhyChooseUs = () => {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="font-label text-[12px] text-[#ffc201] tracking-[0.15em] mb-4 block"
+            className="font-label text-[12px] text-[#D92B04] font-bold tracking-[0.15em] mb-4 block"
           >
             WHY BRANDS PARTNER WITH US
           </motion.span>
@@ -109,10 +110,10 @@ const WhyChooseUs = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1, duration: 0.6 }}
-            className="text-[36px] sm:text-[44px] lg:text-[52px] font-semibold tracking-tight leading-[1.1] mb-6"
+            className="text-[36px] sm:text-[44px] lg:text-[52px] font-semibold tracking-tight leading-[1.1] text-[#240A03] mb-6"
           >
             We Don&apos;t Just Book Creators.<br className="hidden sm:block" /> We{' '}
-            <span className="text-[#ffc201]">Scale Brands.</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF6A00] to-[#B81D06]">Scale Brands.</span>
           </motion.h2>
 
           <motion.p
@@ -120,9 +121,9 @@ const WhyChooseUs = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2, duration: 0.6 }}
-            className="text-[16px] text-gray-300 font-normal leading-[1.6]"
+            className="text-[16px] text-[#5A2C1B] font-normal leading-[1.6]"
           >
-            The Hidden Fox Co. bridges the gap between creative storytelling and hard analytical ROI. Here is why India&apos;s fastest-growing businesses choose us:
+            Headquartered in Patna, Bihar and serving brands across India, The Hidden Fox Co. bridges creative storytelling with measurable ROI. Here is why ambitious businesses choose our influencer marketing agency:
           </motion.p>
         </div>
 
@@ -152,16 +153,16 @@ const WhyChooseUs = () => {
               >
                 <Tilt3DCard
                   maxTilt={8}
-                  sheenColor="rgba(255, 255, 255, 0.10)"
-                  className={`group relative h-full overflow-hidden rounded-2xl p-8 bg-gradient-to-b from-[#171f42] to-[#0c132e] border transition-all duration-500 ${
+                  sheenColor="rgba(255, 106, 0, 0.10)"
+                  className={`group relative h-full overflow-hidden rounded-2xl p-8 bg-gradient-to-b from-white/95 to-[#FFF7EC]/95 border transition-all duration-500 ${
                     isHighlighted
-                      ? 'border-white/25'
-                      : 'border-white/[0.08] hover:border-white/[0.2]'
+                      ? 'border-[#FF6A00]/45'
+                      : 'border-[#240A03]/10 hover:border-[#FF6A00]/30'
                   }`}
                   style={{
                     boxShadow: isHighlighted
-                      ? `0 28px 65px rgba(0,0,0,0.55), 0 0 34px ${item.topGlow}`
-                      : '0 20px 48px rgba(0,0,0,0.42)',
+                      ? `0 24px 55px rgba(36,10,3,0.12), 0 0 28px ${item.topGlow}`
+                      : '0 14px 36px rgba(36,10,3,0.07)',
                   }}
                 >
                   {/* Luminous Top-Edge Gradient Light Bar */}
@@ -208,11 +209,11 @@ const WhyChooseUs = () => {
                         isHighlighted ? 'scale-110' : 'group-hover:scale-105'
                       }`}
                     >
-                      <div className="w-full h-full bg-[#091337] rounded-[10.5px] flex items-center justify-center text-white">
-                        <item.icon size={22} className="text-[#ffc201]" />
+                      <div className="w-full h-full bg-[#FFF7EC] rounded-[10.5px] flex items-center justify-center">
+                        <item.icon size={22} className="text-[#D92B04]" />
                       </div>
                     </div>
-                    <span className="font-mono text-[11px] font-bold tracking-widest text-white/30">
+                    <span className="font-mono text-[11px] font-bold tracking-widest text-[#240A03]/30">
                       0{i + 1}
                     </span>
                   </DepthLayer>
@@ -221,12 +222,12 @@ const WhyChooseUs = () => {
                   <DepthLayer depth={18} className="relative z-10">
                     <h3
                       className={`text-[18px] font-semibold tracking-tight mb-3 transition-colors duration-300 ${
-                        isHighlighted ? 'text-[#ffc201]' : 'text-white group-hover:text-[#ffc201]'
+                        isHighlighted ? 'text-[#D92B04]' : 'text-[#240A03] group-hover:text-[#D92B04]'
                       }`}
                     >
                       {item.title}
                     </h3>
-                    <p className="text-[14px] text-gray-300/85 leading-[1.7] group-hover:text-gray-200 transition-colors duration-300">
+                    <p className="text-[14px] text-[#5A2C1B] leading-[1.7] group-hover:text-[#240A03] transition-colors duration-300">
                       {item.desc}
                     </p>
                   </DepthLayer>
