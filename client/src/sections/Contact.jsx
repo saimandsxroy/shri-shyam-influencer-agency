@@ -173,7 +173,9 @@ const Contact = () => {
                     </a>
                   </p>
                   <a
-                    href="#founder"
+                    href="https://docs.google.com/forms/d/e/1FAIpQLSc9317o3ZpQz6hJL_X4JqXTrUVo4i2CVmXO3HLh066cxiu-QA/viewform"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-[12.5px] font-medium text-[#E8D7CC] hover:text-[#FFB020] transition-colors duration-300 pt-0.5 group/link"
                   >
                     <span>Connect with us</span>
