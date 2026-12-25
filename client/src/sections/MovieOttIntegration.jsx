@@ -68,10 +68,10 @@ const MovieOttIntegration = () => {
           initial={
             prefersReducedMotion
               ? { opacity: 1 }
-              : { opacity: 0, y: 28, scale: 0.985 }
+              : { opacity: 0.95, y: 20, scale: 0.99 }
           }
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, margin: '-60px' }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           className="relative rounded-[32px] overflow-hidden bg-gradient-to-br from-white/95 via-[#FFF8EF]/95 to-[#FFEBD1]/95 backdrop-blur-xl border border-[#FF6A00]/25 shadow-[0_24px_65px_rgba(36,10,3,0.12),0_0_40px_rgba(255,106,0,0.08)] p-7 sm:p-10 lg:p-12"
         >

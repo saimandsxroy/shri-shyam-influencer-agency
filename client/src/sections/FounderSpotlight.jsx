@@ -70,9 +70,9 @@ const FounderSpotlight = () => {
       <div className="max-w-[1240px] w-full mx-auto px-6 relative z-10">
         {/* Section Header */}
         <motion.div
-          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
+          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0.95, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-50px' }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.6 }}
           className="text-center max-w-2xl mx-auto mb-12 lg:mb-14"
         >
@@ -98,13 +98,13 @@ const FounderSpotlight = () => {
             <motion.article
               key={leader.name}
               initial={
-                prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 26 }
+                prefersReducedMotion ? { opacity: 1 } : { opacity: 0.95, y: 20 }
               }
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
+              viewport={{ once: true, amount: 'some' }}
               transition={{
-                duration: 0.55,
-                delay: idx * 0.1,
+                duration: 0.45,
+                delay: Math.min(idx * 0.06, 0.12),
                 ease: [0.22, 1, 0.36, 1],
               }}
               className={`group relative rounded-[28px] overflow-hidden bg-gradient-to-b from-white to-[#FFF7EC] border transition-all duration-300 flex flex-col justify-between p-5 sm:p-6 text-center ${

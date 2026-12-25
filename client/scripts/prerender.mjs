@@ -29,7 +29,7 @@ async function prerender() {
     throw new Error('Could not find <div id="root"></div> placeholder in dist/index.html');
   }
 
-  const output = template.replace(rootMarker, `<div id="root">${appHtml}</div>`);
+  const output = template.replace(rootMarker, `<!--email_off--><div id="root">${appHtml}</div><!--/email_off-->`);
   fs.writeFileSync(indexPath, output, 'utf8');
   fs.rmSync(ssrDir, { recursive: true, force: true });
 

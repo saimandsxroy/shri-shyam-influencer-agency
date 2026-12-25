@@ -11,17 +11,17 @@ const FAQ = () => {
       <div className="max-w-[920px] mx-auto px-6 relative z-10">
         <div className="text-center mb-14">
           <motion.span
-            initial={{ opacity: 0 }}
+            initial={{ opacity: 0.95 }}
             whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 'some' }}
             className="font-label text-[12px] text-[#D92B04] tracking-[0.15em] mb-4 block font-bold"
           >
             FREQUENTLY ASKED QUESTIONS
           </motion.span>
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0.95, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ delay: 0.1, duration: 0.6 }}
             className="text-[32px] sm:text-[42px] font-semibold tracking-tight leading-[1.15] text-[#240A03]"
           >

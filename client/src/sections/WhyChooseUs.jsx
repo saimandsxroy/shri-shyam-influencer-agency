@@ -97,19 +97,19 @@ const WhyChooseUs = () => {
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 lg:mb-20">
           <motion.span
-            initial={{ opacity: 0 }}
+            initial={{ opacity: 0.92 }}
             whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 'some' }}
             className="font-label text-[12px] text-[#D92B04] font-bold tracking-[0.15em] mb-4 block"
           >
             WHY BRANDS PARTNER WITH US
           </motion.span>
 
           <motion.h2
-            initial={{ opacity: 0, y: 25 }}
+            initial={{ opacity: 0.92, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1, duration: 0.6 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ delay: 0.06, duration: 0.5 }}
             className="text-[36px] sm:text-[44px] lg:text-[52px] font-semibold tracking-tight leading-[1.1] text-[#240A03] mb-6"
           >
             We Don&apos;t Just Book Creators.<br className="hidden sm:block" /> We{' '}
@@ -117,10 +117,10 @@ const WhyChooseUs = () => {
           </motion.h2>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0.92, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2, duration: 0.6 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ delay: 0.1, duration: 0.5 }}
             className="text-[16px] text-[#5A2C1B] font-normal leading-[1.6]"
           >
             Headquartered in Patna, Bihar and serving brands across India, The Hidden Fox Co. bridges creative storytelling with measurable ROI. Here is why ambitious businesses choose our influencer marketing agency:
@@ -137,20 +137,24 @@ const WhyChooseUs = () => {
             return (
               <motion.div
                 key={item.title}
-                initial={{ opacity: 0, rotateX: -24, y: 40 }}
-                whileInView={{ opacity: 1, rotateX: 0, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ delay: i * 0.08, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                animate={{
-                  y: isHighlighted ? -10 : 0,
-                  rotateY: isHighlighted ? 0 : restRotateY,
-                  scale: isHighlighted ? 1.025 : 1,
-                }}
-                onMouseEnter={() => setHoveredIdx(i)}
-                onMouseLeave={() => setHoveredIdx(null)}
-                style={{ transformStyle: 'preserve-3d' }}
+                initial={{ opacity: 0.95, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ delay: Math.min(i * 0.04, 0.16), duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 className="h-full"
               >
+                <motion.div
+                  animate={{
+                    y: isHighlighted ? -10 : 0,
+                    rotateY: isHighlighted ? 0 : restRotateY,
+                    scale: isHighlighted ? 1.025 : 1,
+                  }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  onMouseEnter={() => setHoveredIdx(i)}
+                  onMouseLeave={() => setHoveredIdx(null)}
+                  style={{ transformStyle: 'preserve-3d' }}
+                  className="h-full"
+                >
                 <Tilt3DCard
                   maxTilt={8}
                   sheenColor="rgba(255, 106, 0, 0.10)"
@@ -232,6 +236,7 @@ const WhyChooseUs = () => {
                     </p>
                   </DepthLayer>
                 </Tilt3DCard>
+                </motion.div>
               </motion.div>
             );
           })}

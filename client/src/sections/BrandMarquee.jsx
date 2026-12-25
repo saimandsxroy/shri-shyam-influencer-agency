@@ -170,7 +170,7 @@ const BrandMarquee = () => {
               />
             ))}
           </div>
-          <span className="font-label text-[9px] text-[#5A2C1B] font-semibold tracking-[0.18em]">
+          <span className="font-label text-[9px] text-[#5A2C1B] font-semibold tracking-[0.18em] max-w-[92vw] truncate text-center px-3">
             {activeBrand.name.toUpperCase()} · SCROLL TO EXPLORE {allBrands.length} PARTNER BRANDS ({currentIdx + 1}/{allBrands.length})
           </span>
         </div>

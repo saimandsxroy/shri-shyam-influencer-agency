@@ -97,9 +97,9 @@ const Contact = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-stretch">
           {/* LEFT COLUMN (6 cols): Editorial Headline + Compact Horizontal Founder Card */}
           <motion.div
-            initial={{ opacity: 0, y: 22 }}
+            initial={{ opacity: 0.95, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6 flex flex-col justify-between gap-6"
           >
@@ -196,9 +196,9 @@ const Contact = () => {
 
           {/* RIGHT COLUMN (6 cols): Compact "How can we help you?" Panel */}
           <motion.div
-            initial={{ opacity: 0, y: 22 }}
+            initial={{ opacity: 0.95, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6 flex"
           >
@@ -273,9 +273,9 @@ const Contact = () => {
                     href={option.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    initial={{ opacity: 0, y: 14 }}
+                    initial={{ opacity: 0.95, y: 12 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-20px' }}
+                    viewport={{ once: true, amount: 'some' }}
                     transition={{
                       duration: 0.45,
                       delay: 0.08 + idx * 0.09,
@@ -332,9 +332,9 @@ const Contact = () => {
 
         {/* Compact Single-Row Bottom Contact Bar */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0.95, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-20px' }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.55, delay: 0.16 }}
           className="mt-7 rounded-2xl bg-white/95 backdrop-blur-md border border-[#240A03]/10 shadow-[0_12px_32px_rgba(36,10,3,0.07)] px-4 py-3 sm:px-6 sm:py-3.5"
         >

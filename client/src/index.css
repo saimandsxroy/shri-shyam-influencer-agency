@@ -336,3 +336,10 @@
     animation: none !important;
   }
 }
+
+/* Skip offscreen below-the-fold layout/paint work during initial load without affecting scroll triggers */
+main > section:nth-of-type(n+2):not(#about),
+footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}

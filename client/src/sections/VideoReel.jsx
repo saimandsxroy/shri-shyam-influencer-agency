@@ -637,9 +637,9 @@ const VideoReel = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-8 items-center">
             {/* ─── LEFT COLUMN: Editorial Podcast Copy, Preview Strip & CTA ─── */}
             <motion.div
-              initial={{ opacity: 0, y: 28 }}
+              initial={{ opacity: 0.95, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
+              viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-5 text-center lg:text-left"
             >
@@ -732,9 +732,9 @@ const VideoReel = () => {
 
             {/* ─── RIGHT COLUMN: Three Concentric Dotted Orbital Rings ─── */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.88 }}
+              initial={{ opacity: 0.95, scale: 0.94 }}
               whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, margin: '-80px' }}
+              viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-7 flex justify-center items-center py-6 sm:py-8 overflow-visible"
             >

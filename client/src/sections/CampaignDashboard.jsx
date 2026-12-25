@@ -115,16 +115,17 @@ const CampaignDashboard = () => {
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <motion.span
-            initial={{ opacity: 0 }}
+            initial={{ opacity: 0.95 }}
             whileInView={{ opacity: 1 }}
+            viewport={{ once: true, amount: 'some' }}
             className="font-label text-[12px] text-[#D92B04] tracking-[0.15em] mb-4 block font-bold"
           >
             PROPRIETARY MARKETING TECH
           </motion.span>
           <motion.h2
-            initial={{ opacity: 0, y: 25 }}
+            initial={{ opacity: 0.95, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 'some' }}
             className="text-[36px] sm:text-[44px] lg:text-[48px] font-semibold tracking-tight leading-[1.1] mb-6"
           >
             Real-Time Campaign Tracking Dashboard

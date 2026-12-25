@@ -40,19 +40,19 @@ export const SectionHeader = ({
 }) => (
   <div className={wrapperClassName}>
     <motion.span
-      initial={{ opacity: 0 }}
+      initial={{ opacity: 0.92 }}
       whileInView={{ opacity: 1 }}
-      viewport={{ once: true }}
+      viewport={{ once: true, amount: 'some' }}
       className={eyebrowClassName}
     >
       {eyebrow}
     </motion.span>
 
     <motion.h2
-      initial={{ opacity: 0, y: titleY }}
+      initial={{ opacity: 0.92, y: titleY }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={titleDuration ? { delay: 0.1, duration: titleDuration } : { delay: 0.1 }}
+      viewport={{ once: true, amount: 'some' }}
+      transition={titleDuration ? { delay: 0.06, duration: titleDuration } : { delay: 0.06 }}
       className={titleClassName}
     >
       {title}
@@ -60,10 +60,10 @@ export const SectionHeader = ({
 
     {subtitle && (
       <motion.p
-        initial={{ opacity: 0 }}
+        initial={{ opacity: 0.92 }}
         whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.2 }}
+        viewport={{ once: true, amount: 'some' }}
+        transition={{ delay: 0.1 }}
         className={subtitleClassName}
       >
         {subtitle}

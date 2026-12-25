@@ -4,6 +4,7 @@ import { HiArrowUp } from 'react-icons/hi';
 import { FaWhatsapp } from 'react-icons/fa';
 
 import Navbar from './components/Navbar';
+import ErrorBoundary from './components/ErrorBoundary';
 import Hero from './sections/Hero';
 
 // Consolidate below-the-fold sections so Hero paints & hydrates first
@@ -68,14 +69,20 @@ function App() {
       <div className="min-h-screen">
         <Navbar />
         <main>
-          <Hero />
-          <Suspense fallback={null}>
-            <BelowFoldSections />
-          </Suspense>
+          <ErrorBoundary>
+            <Hero />
+          </ErrorBoundary>
+          <ErrorBoundary>
+            <Suspense fallback={null}>
+              <BelowFoldSections />
+            </Suspense>
+          </ErrorBoundary>
         </main>
-        <Suspense fallback={null}>
-          <Footer />
-        </Suspense>
+        <ErrorBoundary>
+          <Suspense fallback={null}>
+            <Footer />
+          </Suspense>
+        </ErrorBoundary>
         <ScrollToTop />
         <WhatsAppButton />
       </div>

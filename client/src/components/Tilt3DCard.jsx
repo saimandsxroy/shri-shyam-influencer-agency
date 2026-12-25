@@ -30,6 +30,11 @@ const Tilt3DCard = ({
   const rotateY = useTransform(smoothX, [0, 1], [-maxTilt, maxTilt]);
   const glareX = useTransform(smoothX, [0, 1], ['0%', '100%']);
   const glareY = useTransform(smoothY, [0, 1], ['0%', '100%']);
+  // Always invoke hooks unconditionally before any early returns or conditional JSX
+  const glareBackground = useTransform(
+    [glareX, glareY],
+    ([x, y]) => `radial-gradient(circle at ${x} ${y}, ${sheenColor}, transparent 60%)`
+  );
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -85,10 +90,7 @@ const Tilt3DCard = ({
             className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300"
             style={{
               opacity: hovered ? 1 : 0,
-              background: useTransform(
-                [glareX, glareY],
-                ([x, y]) => `radial-gradient(circle at ${x} ${y}, ${sheenColor}, transparent 60%)`
-              ),
+              background: glareBackground,
               transform: 'translateZ(1px)',
             }}
           />

@@ -53,6 +53,7 @@ const PhoneFan3D = ({ phones }) => {
             <div className="w-full h-full rounded-[24px] overflow-hidden bg-black relative">
               <SmartVideo
                 src={phone.src}
+                variant="stage"
                 title={phone.title}
                 className="w-full h-full object-cover"
               />
@@ -147,6 +148,7 @@ const PlatformMarketing = () => {
                     <div className="relative w-full flex-1 min-h-0 rounded-xl overflow-hidden bg-black">
                       <SmartVideo
                         src="/WhatsApp Video 2026-06-10 at 10.39.13.mp4"
+                        variant="stage"
                         title="YouTube Influencer Integration Reel"
                         className="w-full h-full object-cover"
                       />

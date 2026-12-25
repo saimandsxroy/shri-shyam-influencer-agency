@@ -338,16 +338,17 @@ const InfluencerMarquee = () => {
         {/* Header */}
         <div className="text-center mb-10">
           <motion.span
-            initial={{ opacity: 0 }}
+            initial={{ opacity: 0.95 }}
             whileInView={{ opacity: 1 }}
+            viewport={{ once: true, amount: 'some' }}
             className="font-label text-[12px] text-[#D92B04] tracking-[0.18em] mb-3 block font-bold"
           >
             CREATOR NETWORK DIRECTORY
           </motion.span>
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0.95, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 'some' }}
             className="text-[32px] sm:text-[42px] lg:text-[48px] font-semibold tracking-tight text-center text-[#240A03]"
           >
             1,000+{' '}

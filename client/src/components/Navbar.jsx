@@ -5,7 +5,7 @@ import { HiOutlineMenuAlt3, HiX } from 'react-icons/hi';
 const navLinks = ['Home', 'Services', 'Campaigns', 'Influencers', 'About', 'Contact'];
 
 const BrandLockup = ({ showTooltip = false, compact = false }) => (
-  <div className="flex items-center gap-3">
+  <div className="flex items-center gap-2 sm:gap-3 min-w-0">
     <div className="rounded-xl bg-white p-1 shadow-sm border border-[#240A03]/10 flex-shrink-0">
       <picture>
         <source srcSet="/fox-logo.webp" type="image/webp" />
@@ -18,9 +18,9 @@ const BrandLockup = ({ showTooltip = false, compact = false }) => (
         />
       </picture>
     </div>
-    <div className="flex flex-col">
-      <div className="flex items-center gap-2">
-        <span className="font-display text-[19px] sm:text-[21px] font-extrabold text-[#240A03] leading-none tracking-tight">
+    <div className="flex flex-col min-w-0">
+      <div className="flex items-center gap-1.5 sm:gap-2">
+        <span className="font-display text-[17px] sm:text-[21px] font-extrabold text-[#240A03] leading-none tracking-tight whitespace-nowrap">
           The Hidden Fox Co.
         </span>
         <div className="relative group flex-shrink-0">

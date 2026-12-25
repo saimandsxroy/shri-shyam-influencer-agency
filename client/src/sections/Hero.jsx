@@ -43,7 +43,7 @@ const campaignRows = [
   ],
 ];
 
-const HeroVideoCard = ({ brand, src, onSelect }) => (
+const HeroVideoCard = ({ brand, src, priority = false, onSelect }) => (
   <button
     type="button"
     onClick={() => onSelect({ brand, src })}
@@ -52,6 +52,8 @@ const HeroVideoCard = ({ brand, src, onSelect }) => (
   >
     <SmartVideo
       src={src}
+      variant="hero"
+      priority={priority}
       title={`${brand} Influencer Campaign`}
       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
     />
@@ -98,6 +100,7 @@ const HeroVideoRow = ({ videos, reverse = false, onSelect }) => {
             key={`${brand}-${reverse ? 'rev' : 'fwd'}-${idx}`}
             brand={brand}
             src={src}
+            priority={idx < 3}
             onSelect={onSelect}
           />
         ))}
@@ -189,7 +192,7 @@ const Hero = () => {
       />
 
       {/* ─── TOP EDITORIAL HEADER BAND ─── */}
-      <div className="max-w-[1320px] w-full mx-auto px-5 sm:px-8 pt-24 sm:pt-28 pb-4 sm:pb-6 relative z-30">
+      <div className="max-w-[1320px] w-full mx-auto px-5 sm:px-8 pt-[104px] sm:pt-28 pb-4 sm:pb-6 relative z-30">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-6">
           {/* Giant Italic Serif Headline */}
           <motion.div
